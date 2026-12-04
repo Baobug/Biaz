@@ -1,0 +1,33 @@
+Baiz
+Copyright (C) 2026 Baiz contributors
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+Third-party components
+----------------------
+
+- `android-capture/` is an Android device companion derived from HTTP Toolkit
+  for Android (https://github.com/httptoolkit/httptoolkit-android), pinned at
+  commit 53d7e356b1872d9ad20716113fc01b9388bdf4c3. It is distributed under
+  AGPL-3.0. See `android-capture/LICENSE` and `android-capture/THIRD_PARTY.md`.
+- The embedded APK at `internal/companion/baiz-device.apk` is built from
+  `android-capture/` and carries the same license.
+- IBM Plex Sans and IBM Plex Mono are licensed under the SIL Open Font
+  License 1.1. See `web/public/fonts/ibm-plex-sans-LICENSE.txt` and
+  `web/public/fonts/ibm-plex-mono-LICENSE.txt`.
+- Go module dependencies retain their respective licenses. See `go.mod`,
+  `go.sum`, and the module cache.
+- JavaScript dependencies retain their respective licenses. See
+  `web/package-lock.json` and `web/node_modules`.
+- Vendored notices under `android-capture/vendor/` are retained.

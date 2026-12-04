@@ -1,0 +1,7 @@
+
+.defaults-progress,.defaults-missing{margin:16px 0;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.defaults-progress progress{width:min(100%,520px);display:block;margin:10px 0}
+.defaults-progress ol{max-height:240px;overflow:auto;padding-left:24px;line-height:1.8}
+.defaults-progress li span{font-variant-numeric:tabular-nums;color:var(--muted)}
+.defaults-missing ul{padding-left:24px;line-height:1.9;overflow-wrap:anywhere}
+.defaults-missing code{font-size:12px}

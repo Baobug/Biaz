@@ -1,0 +1,239 @@
+{
+  "version": 36,
+  "skills": [
+    {
+      "id": "jsb-chain-probe",
+      "name": "JSB 链路探针剧本",
+      "file": "skills/jsb-chain-probe/SKILL.md"
+    },
+    {
+      "id": "android-reverse",
+      "name": "Android 逆向与入口测绘",
+      "file": "skills/android-reverse/SKILL.md"
+    },
+    {
+      "id": "android-dynamic",
+      "name": "Android 动态验证边界",
+      "file": "skills/android-dynamic/SKILL.md"
+    },
+    {
+      "id": "im-zero-click",
+      "name": "IM 零点击与 Native 解析面",
+      "file": "skills/im-zero-click/SKILL.md"
+    },
+    {
+      "id": "client-rce-gates",
+      "name": "客户端 RCE 五道闸与 harm token",
+      "file": "skills/client-rce-gates/SKILL.md"
+    },
+    {
+      "id": "web-api-recon",
+      "name": "Web / API 资产测绘",
+      "file": "skills/web-api-recon/SKILL.md"
+    },
+    {
+      "id": "sqli-validation",
+      "name": "SQL 注入最小证明",
+      "file": "skills/sqli-validation/SKILL.md"
+    },
+    {
+      "id": "server-rce-validation",
+      "name": "服务端 RCE 最小证明",
+      "file": "skills/server-rce-validation/SKILL.md"
+    },
+    {
+      "id": "evidence-and-cost",
+      "name": "证据门、成本卡与报告",
+      "file": "skills/evidence-and-cost/SKILL.md"
+    },
+    {
+      "id": "orchestrator-playbook",
+      "name": "总览编排手册",
+      "file": "skills/orchestrator-playbook/SKILL.md"
+    },
+    {
+      "id": "mobile-sensitive-discovery",
+      "name": "客户端 SDK 与敏感信息识别",
+      "file": "skills/mobile-sensitive-discovery/SKILL.md"
+    },
+    {
+      "id": "api-authz-validation",
+      "name": "API 未授权与越权差分验证",
+      "file": "skills/api-authz-validation/SKILL.md"
+    },
+    {
+      "id": "sensitive-exposure-review",
+      "name": "服务端接口与敏感信息暴露复核",
+      "file": "skills/sensitive-exposure-review/SKILL.md"
+    },
+    {
+      "id": "dynamic-validator",
+      "name": "动态验证与逐项复现",
+      "file": "skills/dynamic-validator/SKILL.md"
+    },
+    {
+      "id": "server-feature-test",
+      "name": "服务端业务功能审查",
+      "file": "skills/server-feature-test/SKILL.md"
+    },
+    {
+      "id": "app-gui-exploration",
+      "name": "App GUI 探索与留证",
+      "file": "skills/app-gui-exploration/SKILL.md"
+    },
+    {
+      "id": "runtime-investigation",
+      "name": "动态断点定位与反证",
+      "file": "skills/runtime-investigation/SKILL.md"
+    },
+    {
+      "id": "security-report-writing",
+      "name": "完整安全报告与复现材料",
+      "file": "skills/security-report-writing/SKILL.md"
+    },
+    {
+      "id": "app-feature-recon",
+      "name": "App 功能点全景侦察",
+      "file": "skills/app-feature-recon/SKILL.md"
+    },
+    {
+      "id": "android-unpack",
+      "name": "Android 脱壳与内存 DEX 修复",
+      "file": "skills/android-unpack/SKILL.md"
+    },
+    {
+      "id": "capture-troubleshooting",
+      "name": "抓包失败诊断与恢复",
+      "file": "skills/capture-troubleshooting/SKILL.md"
+    }
+  ],
+  "mcp": [],
+  "agents": [
+    {
+      "id": "client-lead",
+      "name": "客户端方向总览",
+      "file": "agents/client-lead.md",
+      "role": "orchestrator"
+    },
+    {
+      "id": "server-lead",
+      "name": "服务端方向总览",
+      "file": "agents/server-lead.md",
+      "role": "orchestrator"
+    },
+    {
+      "id": "mobile-reverse",
+      "name": "移动端逆向与入口测绘",
+      "file": "agents/mobile-reverse.md",
+      "role": "specialist"
+    },
+    {
+      "id": "client-rce",
+      "name": "客户端一键链 / App UID RCE",
+      "file": "agents/client-rce.md",
+      "role": "specialist"
+    },
+    {
+      "id": "sql-injection",
+      "name": "SQL 注入发现与最小证明",
+      "file": "agents/sql-injection.md",
+      "role": "specialist"
+    },
+    {
+      "id": "server-rce",
+      "name": "服务端 RCE 发现与最小证明",
+      "file": "agents/server-rce.md",
+      "role": "specialist"
+    },
+    {
+      "id": "web-api-recon",
+      "name": "Web / API 测绘与角色矩阵",
+      "file": "agents/web-api-recon.md",
+      "role": "specialist"
+    },
+    {
+      "id": "evidence-review",
+      "name": "证据复核与报告",
+      "file": "agents/evidence-review.md",
+      "role": "specialist"
+    },
+    {
+      "id": "capability-research",
+      "name": "弱信号与能力组合研究",
+      "file": "agents/capability-research.md",
+      "role": "specialist",
+      "subagent_only": true
+    },
+    {
+      "id": "guard-auditor",
+      "name": "护栏与违规操作审计",
+      "file": "agents/guard-auditor.md",
+      "role": "specialist",
+      "subagent_only": true
+    },
+    {
+      "id": "mobile-secrets",
+      "name": "客户端 SDK / AKSK 与敏感信息",
+      "file": "agents/mobile-secrets.md",
+      "role": "specialist"
+    },
+    {
+      "id": "api-authorization",
+      "name": "API 认证、未授权与越权",
+      "file": "agents/api-authorization.md",
+      "role": "specialist"
+    },
+    {
+      "id": "sensitive-exposure",
+      "name": "服务端接口与敏感信息暴露",
+      "file": "agents/sensitive-exposure.md",
+      "role": "specialist"
+    },
+    {
+      "id": "dynamic-validator",
+      "name": "动态验证与逐项复现",
+      "file": "agents/dynamic-validator.md",
+      "role": "specialist"
+    },
+    {
+      "id": "server-feature-test",
+      "name": "服务端业务功能审查",
+      "file": "agents/server-feature-test.md",
+      "role": "specialist"
+    },
+    {
+      "id": "intel-recorder",
+      "name": "情报记录员",
+      "file": "agents/intel-recorder.md",
+      "role": "specialist",
+      "subagent_only": true
+    },
+    {
+      "id": "finding-retester",
+      "name": "漏洞复测员",
+      "file": "agents/finding-retester.md",
+      "role": "specialist"
+    },
+    {
+      "id": "report-writer",
+      "name": "交付报告撰写员",
+      "file": "agents/report-writer.md",
+      "role": "specialist",
+      "subagent_only": true
+    },
+    {
+      "id": "app-unpack",
+      "name": "Android 脱壳执行员",
+      "file": "agents/app-unpack.md",
+      "role": "specialist",
+      "subagent_only": true
+    },
+    {
+      "id": "capture-doctor",
+      "name": "抓包诊断执行员",
+      "file": "agents/capture-doctor.md",
+      "role": "specialist",
+      "subagent_only": true
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+import {UIDisclosure} from './UIDisclosure'
+import {beijingTime} from './time'
+import DeviceAppPicker from './DeviceAppPicker'
+import { deviceDisplayName } from './deviceName'
+import { useEffect, useState, type FormEvent } from 'react'
+import { api } from './api'
+import type { Device } from './DevicesPage'
+import type {TaskSummary,Project} from './types'
+import { ActionButton as Button, IntegrationPanel, IntegrationError } from './IntegrationUI'
+type Resource = {id:string;name:string;kind:string;size:number;sha256:string;sample_id?:string}
+type Capture = {id:string;task_id?:string;serial:string;package:string;status:string;files:Resource[];warnings:string[];error?:string;created_at:string}
+const states:Record<string,string>={running:'采集中',completed:'已完成',partial:'部分完成',failed:'采集失败',cancelled:'已取消',interrupted:'服务曾中断'}
+export default function ResourcePanel({projectId,taskId,devices,readOnly=false,tasks=[],projects=[]}:{projectId?:string;tasks?:TaskSummary[];projects?:Project[];taskId?:string;devices:Device[];readOnly?:boolean}){
+ const [jobs,setJobs]=useState<Capture[]>([]),[serial,setSerial]=useState(''),[pkg,setPkg]=useState(''),[apks,setApks]=useState(true),[logs,setLogs]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('')
+ const [linkedTask,setLinkedTask]=useState('')
+ const params=new URLSearchParams({...projectId?{project_id:projectId}:{},...(taskId?{task_id:taskId}:{})});const suffix=params.size?`?${params}`:''
+ useEffect(()=>{let active=true;async function load(){try{const v=await api<Capture[]>(`/api/resources${suffix}`);if(active)setJobs(v)}catch(e){if(active)setError((e as Error).message)}}void load();const id=window.setInterval(()=>void load(),2000);return()=>{active=false;clearInterval(id)}},[suffix])
+ async function collect(e:FormEvent){e.preventDefault();setBusy(true);setError('');try{const job=await api<Capture>('/api/resources',{...(linkedTask?{project_id:tasks.find(t=>t.id===linkedTask)?.project_id,task_id:linkedTask}:projectId?{project_id:projectId,task_id:taskId||''}:{}),serial,package:pkg,apks,logs});setJobs(v=>[job,...v])}catch(e){setError((e as Error).message)}finally{setBusy(false)}}
+ async function cancel(id:string){try{await api(`/api/resources/${id}/cancel`,{})}catch(e){setError((e as Error).message)}}
+ const registered=devices.filter(d=>d.registered&&d.state==='online')
+ return <IntegrationPanel title="运行资源采集" subtitle="指定 Android 应用，采集物保留来源、哈希与任务归属">
+ {error&&<IntegrationError>{error}</IntegrationError>}<form className="resource-form" onSubmit={e=>void collect(e)}><div className="runtime-two"><label>已注册设备<select required disabled={readOnly||busy} value={serial} onChange={e=>setSerial(e.target.value)}><option value="">请选择在线设备</option>{registered.map(d=><option key={d.serial} value={d.serial}>{deviceDisplayName(d)} · {d.serial}</option>)}</select></label><label>Android 包名<input required disabled={readOnly||busy} value={pkg} pattern="[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+" placeholder="com.example.app" onChange={e=>setPkg(e.target.value)}/></label></div><DeviceAppPicker serial={serial} value={pkg} onChange={setPkg} disabled={readOnly||busy}/>{tasks.length>0&&<label>关联任务（可选）<select value={linkedTask} onChange={e=>setLinkedTask(e.target.value)}><option value="">仅保存到全局资源库</option>{tasks.map(t=><option key={t.id} value={t.id}>{projects.find(p=>p.id===t.project_id)?.name} · {t.name}</option>)}</select></label>}<div className="resource-options"><span className="type-tag">包元数据 · 默认采集</span><label className="runtime-check"><input type="checkbox" checked={apks} onChange={e=>setApks(e.target.checked)}/>已安装 APK / Split</label><label className="runtime-check"><input type="checkbox" checked={logs} onChange={e=>setLogs(e.target.checked)}/>目标进程日志</label><Button type="submit" className="primary" icon="box" disabled={readOnly||busy||!registered.length}>{busy?'提交中…':'开始采集'}</Button></div><p className="field-hint">采集不会启动应用或切换 Root。APK 自动进入当前样本库；APK 与整批采集不设大小上限，传输无进展时自动回收。</p></form>
+ <div className="capture-list">{jobs.length?jobs.map(job=><article className="capture-card" key={job.id}><div className="capture-heading"><div><strong>{job.package}</strong><p>{job.serial} · {beijingTime(job.created_at,'full')}</p></div><span className={job.status==='completed'?'live-tag':'type-tag'}>{states[job.status]||job.status}</span>{job.status==='running'&&<Button onClick={()=>void cancel(job.id)}>取消采集</Button>}</div>{job.error&&<p className="field-error">{job.error}</p>}{!!job.warnings.length&&<UIDisclosure title="采集说明" meta={`${job.warnings.length} 条`}>{job.warnings.map((v,i)=><p className="field-hint" key={i}>{v}</p>)}</UIDisclosure>}{job.files.map(file=><div className="resource-file" key={file.id}><div><strong>{file.name}</strong><p>{file.kind} · {(file.size/1024).toFixed(1)} KiB{file.sample_id?' · 已入样本库':''}</p><UIDisclosure title="文件指纹"><code>SHA256 {file.sha256}</code></UIDisclosure></div><a className="button" href={`/api/resources/${job.id}/files/${file.id}${suffix}`} download>下载</a></div>)}</article>):<p className="resource-quiet">全局资源库还没有采集记录。</p>}</div>
+ </IntegrationPanel>
+}

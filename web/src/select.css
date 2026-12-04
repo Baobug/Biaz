@@ -1,0 +1,57 @@
+/* Native form semantics and keyboard navigation, with a themed popup where
+   customizable select is supported. Older browsers keep their native picker. */
+select {
+  appearance:none;
+  cursor:pointer;
+  border-radius:9px;
+  padding-right:36px;
+  font-weight:400;
+  line-height:1.5;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2365756f' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+}
+:root[data-theme=dark] select {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b1b1b7' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+}
+select:disabled {cursor:not-allowed;opacity:.55;background-color:var(--surface-subtle)}
+select:focus-visible {outline:0;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 13%,transparent)}
+select option,select optgroup {color:var(--text);background:var(--surface)}
+@supports (appearance:base-select) {
+  select,select::picker(select){appearance:base-select}
+  select,:root[data-theme=dark] select {background-image:none;padding-right:12px;align-items:center;gap:16px}
+  select::picker-icon {content:'';width:7px;height:7px;flex-shrink:0;border:solid var(--muted);border-width:0 1.5px 1.5px 0;rotate:0deg;transform:translateY(-2px) rotate(45deg);transition:transform .16s,border-color .16s;margin-left:auto;margin-right:3px}
+  select:open {border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 11%,transparent)}
+  select:open::picker-icon {border-color:var(--primary);rotate:0deg;transform:translateY(2px) rotate(225deg)}
+  select::picker(select) {border:1px solid var(--border);border-radius:11px;padding:5px;background:var(--surface);color:var(--text);box-shadow:0 12px 34px #122a2420,0 2px 6px #122a240a;margin-block:7px;max-height:320px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border) transparent;min-width:anchor-size(width);max-width:min(480px,calc(100vw - 24px))}
+  :root[data-theme=dark] select::picker(select) {box-shadow:0 14px 40px #0005,0 2px 8px #0003}
+  select option {min-height:36px;display:flex;align-items:center;gap:14px;padding:9px 11px;border:0;border-radius:6px;font-size:13px;font-weight:400;line-height:1.6;white-space:normal;overflow-wrap:anywhere;cursor:pointer;transition:background .1s}
+  select option+option {margin-top:2px}
+  select option:hover,select option:focus-visible {background:var(--surface-hover);outline:none}
+  select option:checked {background:var(--primary-subtle);color:var(--primary);font-weight:500}
+  select option::checkmark {content:'✓';order:2;margin-left:auto;font-size:14px;color:var(--primary);flex-shrink:0}
+  select option:disabled {opacity:.45;cursor:not-allowed}
+  select option[hidden] {display:none}
+  select optgroup {padding:5px 0;border:0;font-size:12px;font-weight:600;color:var(--muted)}
+  @media(max-width:760px){select::picker(select){max-height:min(300px,55dvh)}select option{min-height:44px;font-size:14px;padding:10px 12px}}
+  @media(prefers-reduced-motion:reduce){select::picker-icon,select option{transition:none}}
+}
+
+.provider-fields{display:grid;gap:18px;min-width:0}.provider-fields label{min-width:0}.provider-setup-heading,.provider-model-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.provider-setup-heading>.field-hint{flex:1;min-width:160px}.provider-setup-heading>.button,.provider-model-actions>.button{min-height:36px;font-size:12px}.provider-import,.provider-model-list{display:grid;gap:14px;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--surface-subtle)}.provider-import>.button{justify-self:start}.provider-fields .runtime-two{gap:14px}
+.device-picker{--device-picker-control-height:42px;--device-picker-action-width:var(--device-picker-control-height);display:grid;gap:8px;min-width:0;position:relative}.device-picker-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}.device-picker-heading>label{font-size:13px;font-weight:500;min-width:0}.device-picker .required-mark{position:static;flex-shrink:0}.device-picker-controls{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--device-picker-action-width);align-items:center;gap:8px;min-width:0}.device-picker .device-picker-controls>select,.device-picker .device-picker-controls>.icon-button{height:var(--device-picker-control-height);min-height:var(--device-picker-control-height);box-sizing:border-box;margin:0}.device-picker .device-picker-controls>select{width:100%;min-width:0;font-size:13px}.device-picker .device-picker-controls>.icon-button{width:var(--device-picker-action-width);border:1px solid var(--border);border-radius:8px;background:var(--surface)}.device-picker>p{margin:0}
+.required-mark{font-size:11px;position:absolute;right:0;top:0;background:var(--primary-subtle);color:var(--primary);padding:1px 7px;border-radius:5px;line-height:1.6;font-weight:500}.task-device-section{border:1px solid var(--border);background:var(--surface-subtle);padding:16px;border-radius:10px;display:grid;gap:10px;margin-bottom:16px}.modal-fields>.task-device-section{margin:0}.project-device-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}.project-device-summary>svg{color:var(--primary)}.project-device-summary code{color:var(--text);overflow-wrap:anywhere}.optional-capture{border:1px dashed var(--border);border-radius:10px;min-width:0}.optional-capture>summary{display:flex;align-items:center;gap:9px;padding:14px 15px;list-style:none;cursor:pointer;font-size:13px;font-weight:500}.optional-capture>summary>span{font-size:12px;color:var(--muted);margin-left:auto;font-weight:400}.optional-capture>summary>svg:last-child{color:var(--muted);transition:transform .15s}.optional-capture[open]>summary>svg:last-child{transform:rotate(90deg)}.optional-capture>.task-capture-picker{margin:0 14px 14px;border:0;padding:8px 0 0}.task-capture-picker{min-width:0}.task-capture-picker>.field-hint{margin-bottom:12px}
+@media(max-width:760px){.device-picker{--device-picker-control-height:44px}.device-picker-heading>label{font-size:14px}.device-picker .device-picker-controls>select{font-size:16px}.optional-capture>summary{flex-wrap:wrap;font-size:14px}.optional-capture>summary>span{font-size:12px}.provider-fields .runtime-two{grid-template-columns:minmax(0,1fr)}.task-device-section{padding:14px}}
+.traffic-scope-note{padding:12px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface-subtle);color:var(--muted);font-size:12px;font-weight:400;line-height:1.8;display:flex;gap:9px;align-items:flex-start}.task-traffic-link{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--border);background:var(--surface);border-radius:9px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--muted)}.task-traffic-link>span{display:flex;align-items:center;gap:9px}.task-traffic-link>.button{min-height:35px;font-size:12px}.provider-fields .runtime-two>label:only-child{grid-column:1/-1}
+.task-runtime-fields>.runtime-check>input[type=checkbox]{width:16px;height:16px;min-height:16px;max-height:16px;padding:0;flex:0 0 16px}
+
+.provider-template-note>a{display:inline-flex;align-items:center;gap:4px;color:var(--primary);font-size:inherit;margin-left:8px;white-space:nowrap}
+.device-picker .device-picker-controls>select{position:relative;padding-right:36px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background-image:none}
+.device-picker-arrow{position:absolute;right:calc(var(--device-picker-action-width) + 20px);top:50%;transform:translateY(-50%);display:flex;color:var(--muted);pointer-events:none}
+@supports(appearance:base-select){.device-picker .device-picker-controls>select::picker-icon{display:none}}
+.device-picker-arrow{transform:translateY(-50%) rotate(90deg)}
+.device-picker select:open+.device-picker-arrow{transform:translateY(-50%) rotate(-90deg)}
+
+.device-picker--confirm{--device-picker-action-width:64px}.device-picker .device-picker-confirm{font-size:12px;font-weight:500;white-space:nowrap}
+.device-picker .device-picker-controls>.device-picker-confirm{background:var(--control-fill,var(--primary));border-color:var(--control-fill,var(--primary));color:var(--on-primary)}

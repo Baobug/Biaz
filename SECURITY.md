@@ -1,0 +1,39 @@
+# 安全政策 / Security Policy
+
+## 报告安全问题 / Reporting a vulnerability
+
+Baiz 本身是安全工具，但项目自身也可能存在漏洞。**请不要在公开 Issue 中披露未修复的安全问题。**
+
+请优先使用 GitHub 的私密报告通道：
+
+1. 打开仓库的 **Security** 页面；
+2. 选择 **Advisories → Report a vulnerability**；
+3. 填写影响版本或 commit、复现步骤、影响范围，以及可选的 PoC。
+
+我们会在合理时间内确认收到，并在修复后与你协调披露时间。请给修复和回归测试留出时间，不要在修复发布前公开细节。
+
+Please use **Security → Advisories → Report a vulnerability** on GitHub. Do not open a public issue for an unfixed vulnerability. Include the affected version or commit, reproduction steps, impact, and an optional proof of concept.
+
+## 范围 / Scope
+
+- Baiz 宿主、Web 工作台、Agent 运行时、设备助手和流量代理；
+- 本地服务边界、凭证存储、审计与护栏绕过；
+- 会导致未授权网络请求、任意文件读写、命令执行或敏感信息泄露的问题。
+
+以下内容不在范围内：
+
+- 针对第三方目标、真实用户数据或未授权系统的测试请求；
+- 依赖项上游的已知问题（请直接报告给上游）；
+- 需要本机已被完全控制才能利用的问题；
+- 社会工程、钓鱼或物理访问。
+
+## 安全使用 / Safe use
+
+- Baiz 只应监听 loopback 地址，不要暴露到公网。
+- 不要提交 `work/`、`secret.key`、真实报文或客户数据。
+- 使用外部模型前，确认任务上下文可以发送到该服务地址。
+- 测试前取得明确授权，并遵守当地法律和漏洞披露规定。
+
+## 支持版本 / Supported versions
+
+安全修复会进入最新发布版本和 `main` 分支。历史版本不单独维护。

@@ -1,0 +1,22 @@
+.assets-summary{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:18px;font-size:13px;color:var(--muted)}
+.assets-summary>span{display:flex;align-items:center;gap:8px}
+.assets-summary strong{font-size:22px;color:var(--text);font-variant-numeric:tabular-nums}
+.assets-summary>span>svg{color:var(--primary)}
+.assets-summary .assets-untested strong{color:var(--amber)}
+.assets-tested-badge{margin-left:9px;padding:1px 7px;font-family:var(--font-mono);font-size:11px;font-weight:500;border-radius:4px;vertical-align:2px;color:var(--primary);background:var(--primary-subtle);border:1px solid var(--primary)}
+.assets-untested-badge{margin-left:9px;padding:1px 7px;font-family:var(--font-mono);font-size:11px;font-weight:500;border-radius:4px;vertical-align:2px;color:var(--amber);background:var(--surface-subtle);border:1px solid var(--amber)}
+.assets-source{font-size:11px;color:var(--muted);font-family:var(--font-mono)}
+.assets-anchor{font-size:12px;color:var(--muted)}
+.assets-anchor>button{border:0;background:none;padding:0;color:var(--primary);font-size:12px;cursor:pointer}
+.assets-empty-note{font-size:12px;color:var(--muted);line-height:1.8}
+.assets-summary{padding:16px 18px;border:1px solid var(--border);border-radius:7px;background:var(--surface-subtle);gap:12px 24px}
+.assets-summary .assets-empty-note{flex-basis:100%;font-size:12px}
+.assets-table td:nth-child(2){max-width:240px;overflow-wrap:anywhere}
+.assets-table td:nth-child(3){min-width:180px;max-width:420px;overflow-wrap:anywhere}
+.assets-table .assets-tested-badge,.assets-table .assets-untested-badge{margin-left:0;white-space:nowrap;vertical-align:baseline}
+.assets-pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);flex-wrap:wrap}
+.assets-pagination>div{display:flex;gap:8px}
+@media(max-width:600px){.assets-summary{padding:12px;gap:12px 18px}.assets-summary strong{font-size:20px}.assets-pagination{padding:12px}}
+.assets-workbench .traffic-table-scroll{max-height:min(62vh,680px);overflow:auto}
+.assets-workbench .assets-table thead th{position:sticky;top:0;z-index:1;background:var(--surface)}
+@media(max-width:600px){.assets-workbench .traffic-table-scroll{max-height:56vh}}

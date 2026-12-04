@@ -1,0 +1,123 @@
+/* The navigation rail stays in place while the document scrolls. */
+.app-shell {
+  --sidebar-width: clamp(184px, 15vw, 224px);
+  --desk-width: 1456px;
+  --desk-margin: clamp(24px, 3vw, 52px);
+  --desk-bar: 66px;
+}
+.app-shell .main-shell { margin-inline-start: var(--sidebar-width); min-height: calc(100dvh - var(--desk-bar)); }
+.app-shell .main-shell main, .app-shell .app-footer,
+.desk-mast-inner { width: 100%; max-width: var(--desk-width); margin-inline: auto; padding-inline: var(--desk-margin); }
+.app-shell .main-shell main { padding-block: clamp(24px, 2.7vw, 40px) 48px; }
+.app-shell .app-footer {
+  border-top: 1px solid var(--border-strong); color: var(--muted); background: transparent;
+  padding-block: 15px; font: 11px/1.6 var(--font-sans); letter-spacing: .03em;
+}
+.desk-mast { margin-inline-start: var(--sidebar-width); background: var(--surface); border-bottom: 1px solid var(--border); }
+.desk-mast-inner { height: calc(var(--desk-bar) - 1px); display: flex; align-items: center; gap: 12px; }
+.desk-brand {
+  position: fixed; z-index: 32; inset: 0 auto auto 0; width: var(--sidebar-width); height: var(--desk-bar);
+  display: inline-flex; align-items: center; gap: 10px; padding: 0 21px;
+  background: var(--surface); border-top: 3px solid var(--primary); border-inline-end: 1px solid var(--border-strong);
+  text-decoration: none; color: var(--text);
+}
+.desk-brand .brand-mark { width: 39px; height: 39px; object-fit: contain; }
+.desk-brand > span { display: grid; gap: 2px; }
+.desk-brand strong { font: 700 32px/.93 Georgia, 'Times New Roman', serif; letter-spacing: -.06em; }
+.desk-brand small { white-space: nowrap; color: var(--muted); font-size: 10px; letter-spacing: .08em; }
+.desk-location { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+.desk-location strong { font-weight: 550; color: var(--text); }
+.desk-tools { display: flex; gap: 16px; margin-inline-start: auto; align-items: center; }
+.desk-tools button, .desk-menu, .desk-drawer-title button {
+  appearance: none; border: 0; font: inherit; cursor: pointer; color: var(--text); background: transparent;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0;
+}
+.desk-tools .desk-search { font-size: 12px; color: var(--muted); gap: 8px; white-space: nowrap; }
+.desk-search kbd { font-size: 10px; background: var(--surface-subtle); color: var(--muted); border-color: var(--border-strong); }
+.desk-tools button:hover { color: var(--primary); }
+.desk-theme { min-width: 36px; }
+.desk-connection { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 11px; color: var(--muted); }
+.desk-connection i { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; }
+.desk-connection.offline i { background: var(--danger); }
+.desk-connection.loading i { background: var(--amber); }
+
+.desk-index {
+  position: fixed; z-index: 31; inset: var(--desk-bar) auto 0 0; width: var(--sidebar-width);
+  display: flex; flex-direction: column; background: var(--surface); color: var(--text);
+  border-inline-end: 1px solid var(--border-strong);
+}
+.desk-workspace {
+  margin: 8px 15px 3px; padding: 0 7px; display: flex; align-items: center; gap: 8px; min-height: 41px;
+  border-block: 1px solid var(--border); font-size: 12px; font-weight: 550;
+  text-decoration: none; color: var(--text);
+}
+.desk-workspace span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.desk-workspace svg { color: var(--muted); flex: none; }
+.desk-workspace svg:last-child { margin-inline-start: auto; }
+.desk-workspace:hover, .desk-workspace:hover svg { color: var(--primary); }
+.desk-pages {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; padding: 0 12px 16px;
+}
+.desk-page-group { padding-block: 10px 4px; }
+.desk-page-group + .desk-page-group { margin-top: 4px; border-top: 1px solid var(--border); }
+.desk-group-label { display: block; padding: 0 10px 5px; color: var(--muted); font-size: 11px; letter-spacing: .08em; }
+.desk-page-group a {
+  display: flex; align-items: center; gap: 11px; min-height: 35px; padding: 5px 12px;
+  color: var(--text); font-size: 13px; line-height: 1.5; text-decoration: none;
+}
+.desk-page-group a small { margin-inline-start: auto; font: 11px var(--font-mono); }
+.desk-page-group a svg { color: var(--muted); flex-shrink: 0; }
+.desk-page-group a:hover { background: var(--surface-hover); }
+.desk-page-group a[aria-current] {
+  background: var(--primary-subtle); color: var(--primary); font-weight: 650;
+  box-shadow: inset 3px 0 var(--primary);
+}
+.desk-page-group a[aria-current] svg { color: inherit; }
+.desk-index a:focus-visible, .desk-brand:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; }
+.desk-menu, .desk-backdrop { display: none; }
+
+@media (max-width: 1023px) {
+  .app-shell { --desk-bar: 61px; --desk-margin: clamp(18px, 3.5vw, 32px); }
+  .app-shell .main-shell, .desk-mast { margin-inline-start: 0; }
+  .desk-mast-inner { gap: 9px; }
+  .desk-menu { display: inline-flex; min-width: 44px; margin-inline-start: -8px; }
+  .desk-brand { position: static; width: auto; height: auto; border: 0; padding: 0; background: transparent; gap: 5px; }
+  .desk-brand .brand-mark { width: 32px; height: 32px; }
+  .desk-brand strong { font-size: 30px; }
+  .desk-brand small { display: none; }
+  .desk-location { margin-inline-start: 12px; }
+  .desk-backdrop { display: block; position: fixed; inset: 0; z-index: 89; border: 0; background: var(--scrim); }
+  .desk-index { display: none; }
+  .desk-index.is-open { display: flex; z-index: 90; inset: 0 auto 0 0; width: min(300px, 86vw); }
+  .desk-drawer-title { display: flex; align-items: center; justify-content: space-between; padding: 7px 16px; }
+  .desk-drawer-title strong { font: 600 21px/1.3 var(--font-display); }
+  .desk-drawer-title button { width: 44px; }
+  .desk-workspace { margin-top: 0; min-height: 44px; }
+  .desk-page-group a { min-height: 44px; font-size: 14px; }
+}
+@media (max-width: 650px) {
+  .desk-location { display: none; }
+  .desk-tools { gap: 2px; }
+  .desk-mast-inner { gap: 6px; padding-inline: 12px; }
+  .desk-tools button { min-width: 44px; }
+  .desk-search span, .desk-search kbd { display: none; }
+  .app-shell .main-shell main { padding-block: 21px 36px; }
+  .app-shell .app-footer { font-size: 10px; padding-block: 12px; }
+}
+.desk-context-heading {
+  margin: 0 0 20px; font: 650 clamp(30px, 3.3vw, 46px)/1.22 var(--font-display);
+}
+.app-shell .workspace-context-bar select {
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+@media (max-width: 490px) {
+  .app-shell .workspace-context-bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .app-shell .workspace-context-bar label { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); align-items: center; gap: 8px; }
+  .app-shell .workspace-context-bar select { width: 100%; appearance: auto; }
+  .app-shell .workspace-context-bar .context-scope-label { justify-self: end; }
+}

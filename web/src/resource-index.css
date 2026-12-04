@@ -1,0 +1,248 @@
+/* Records share a baseline and a reading order across sizes. Metadata stays
+   attached to its record when an action disclosure opens or text wraps. */
+.project-register, .sample-index, .knowledge-index { min-width: 0; }
+.register-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: .75rem;
+}
+.register-toolbar .search-input { flex: 1; max-width: 27rem; }
+.register-toolbar > span {
+  flex: none;
+  color: var(--muted);
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+}
+.register-entries,
+.knowledge-entries {
+  border-block-start: 2px solid var(--text);
+}
+.register-row {
+  display: grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(0,1fr) 18.5rem;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  align-items: start;
+  border-block-end: 1px solid var(--border-strong);
+  padding: 1.55rem .15rem;
+}
+.register-date, .specimen-meta, .entry-source {
+  color: var(--muted);
+  font-size: .82rem;
+}
+.register-date time, .specimen-date, .entry-source time {
+  font: .82rem/1.6 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.register-identity h2, .specimen-name h3, .knowledge-entry h2 {
+  font: 600 clamp(1.18rem, 1.65vw, 1.55rem)/1.55 var(--font-display,serif);
+  color: var(--text);
+  margin: .18rem 0 .38rem;
+  overflow-wrap: anywhere;
+}
+.register-identity .ui-long-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.register-current {
+  display: inline-flex;
+  gap: .3rem;
+  align-items: center;
+  margin-block-start: .5rem;
+  font-size: .8rem;
+  color: var(--primary);
+}
+.register-facts, .specimen-details dl {
+  display: grid;
+  gap: .55rem;
+  min-width: 0;
+  margin: 0;
+}
+.register-facts > div, .specimen-details dl > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .9rem;
+}
+.register-facts dt, .specimen-details dt { color: var(--muted); }
+.register-facts dd, .specimen-details dd { margin: 0; overflow-wrap: anywhere; }
+.register-facts { font-size: .85rem; line-height: 1.8; padding-block-start: .15rem; }
+.register-facts code, .specimen-details code {
+  color: var(--text);
+  font: .86rem/1.6 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.register-scopes { padding: 0; margin: 0; list-style: none; max-height: 9rem; overflow: auto; }
+.register-actions, .specimen-actions, .entry-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem .5rem;
+}
+.register-actions { justify-content: flex-end; }
+.app-shell .register-row .button,
+.app-shell .sample-specimen .button {
+  position: relative;
+  border-radius: 2px;
+  padding: .38rem .64rem;
+  font-size: .86rem;
+  min-height: 2.35rem;
+  white-space: normal;
+}
+.app-shell .register-row .register-enter {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+.app-shell .register-row .register-enter:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--bg);
+}
+.register-empty {
+  border-block: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+.app-shell .register-empty .empty { padding: 3rem 1.5rem; }
+.sample-specimen {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 9rem auto;
+  gap: .2rem 1.4rem;
+  align-items: center;
+  padding: 1.16rem clamp(.9rem, 2.2vw, 2rem);
+  border-block-end: 1px solid var(--border);
+}
+.sample-specimen:last-child { border-block-end: 0; }
+.specimen-identity { min-width: 0; display: flex; align-items: center; gap: 1rem; }
+.specimen-name { min-width: 0; }
+.specimen-file {
+  position: relative;
+  display: grid;
+  place-content: center;
+  flex: 0 0 3rem;
+  height: 3.5rem;
+  border: 1px solid var(--border-strong);
+  border-bottom: 3px solid var(--primary);
+  background: var(--surface-subtle);
+  color: var(--primary);
+  font: 500 .68rem/1 var(--font-mono);
+}
+.specimen-file::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-end: -1px;
+  width: .55rem;
+  height: .55rem;
+  background: var(--surface);
+  border-block-end: 1px solid var(--border-strong);
+  border-inline-start: 1px solid var(--border-strong);
+}
+.specimen-name h3 { font-size: 1.16rem; }
+.specimen-version { margin-inline-start: .65rem; color: var(--muted); font: .78rem/1.5 var(--font-mono); }
+.specimen-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .7rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.specimen-meta > span + span { padding-inline-start: .7rem; border-inline-start: 1px solid var(--border); }
+.specimen-date { color: var(--muted); }
+.specimen-actions { justify-content: flex-end; }
+.app-shell .sample-index .specimen-details {
+  grid-column: 1/-1;
+  margin: .3rem 0 0 4rem;
+  width: fit-content;
+  max-width: calc(100% - 4rem);
+  background: transparent;
+  border: 0;
+}
+.app-shell .sample-index .specimen-details > summary {
+  justify-content: flex-start;
+  min-height: 2rem;
+  width: fit-content;
+  padding: .2rem 0;
+  border: 0;
+  color: var(--muted);
+}
+.app-shell .sample-index .specimen-details > summary strong { color: inherit; font: 500 .82rem/1.5 var(--font-sans); }
+.app-shell .sample-index .specimen-details > .ui-disclosure-body { padding: .5rem 0; }
+.specimen-details dl { font-size: .82rem; }
+.knowledge-index .knowledge-entry {
+  display: grid;
+  grid-template-columns: minmax(8rem,.24fr) minmax(0,1fr) auto;
+  gap: 1.4rem;
+  align-items: start;
+  padding: 1.45rem .2rem;
+  border-block-end: 1px solid var(--border);
+}
+.knowledge-entry.is-selected { background: var(--primary-subtle); }
+.entry-taxonomy, .entry-source { display: flex; gap: .7rem; align-items: center; }
+.entry-taxonomy { align-items: flex-start; min-width: 0; }
+.entry-taxonomy > div { min-width: 0; padding-block-start: .25rem; }
+.entry-taxonomy strong, .entry-taxonomy span {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: .82rem;
+  line-height: 1.65;
+}
+.entry-taxonomy strong { color: var(--primary); font-weight: 600; }
+.entry-taxonomy span { color: var(--muted); }
+.entry-selection { padding: .4rem; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.entry-selection input { width: 1.05rem; height: 1.05rem; margin: 0; }
+.knowledge-entry h2 { margin-block-start: 0; }
+.knowledge-entry h2 button,
+.knowledge-entry .entry-read {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  border: 0;
+  text-align: start;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.knowledge-entry h2 button:hover, .knowledge-entry .entry-read:hover { color: var(--primary); text-decoration: underline; text-underline-offset: .2em; }
+.entry-body { min-width: 0; }
+.entry-body > p { color: var(--muted); font-size: .92rem; line-height: 1.8; margin: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.entry-source { flex-wrap: wrap; margin-top: .6rem; gap: .6rem 1.1rem; }
+.entry-source > .inline-link, .entry-read { display: inline-flex; align-items: center; gap: .35rem; }
+.entry-actions { justify-content: flex-end; }
+.knowledge-entry .entry-read { min-height: 2.4rem; color: var(--primary); font: 500 .86rem/1.5 var(--font-sans); }
+
+@media (max-width: 1160px) {
+  .register-row {grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);}
+  .register-actions {grid-column: 1/-1; justify-content: flex-start;}
+  .sample-specimen {grid-template-columns: minmax(0,1fr) auto;}
+  .specimen-date {grid-column: 1; grid-row: 2; margin-inline-start: 4rem;}
+  .specimen-actions {grid-column: 2; grid-row: 1/3; max-width: 19rem;}
+  .knowledge-index .knowledge-entry {grid-template-columns: minmax(6rem,.26fr) minmax(0,1fr);}
+  .entry-actions {grid-column: 2; justify-content: flex-start;}
+}
+@media (max-width: 700px) {
+  .register-toolbar {flex-wrap: wrap;}
+  .register-toolbar .search-input {min-width: 0;}
+  .register-row, .sample-specimen, .knowledge-index .knowledge-entry {display: flex; flex-direction: column; align-items: stretch; gap: .9rem;}
+  .register-row {padding-block: 1.2rem;}
+  .register-actions, .specimen-actions, .entry-actions {justify-content: flex-start; max-width: none;}
+  .app-shell .register-row .button, .app-shell .sample-specimen .button, .knowledge-entry .entry-read {min-height: 44px;}
+  .app-shell .sample-index .specimen-details {order: 0; margin: 0; max-width: 100%;}
+  .specimen-actions {order: 1;}
+  .specimen-date {margin: 0;}
+  .register-facts dd {font-size: .9rem;}
+  .knowledge-index .entry-taxonomy {align-items: center; gap: .4rem;}
+  .entry-taxonomy > div {display: flex; flex-wrap: wrap; gap: .6rem; padding: 0;}
+  .entry-selection {min-width: 44px; min-height: 44px; margin-inline-start: -.4rem;}
+  .entry-actions {justify-content: space-between;}
+  .entry-body > p {font-size: 1rem;}
+}
+
+.app-shell :is(.register-actions,.specimen-actions,.device-actions) { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:.5rem; }
+.app-shell :is(.register-actions,.specimen-actions,.device-actions) > .button { min-height:2.5rem; white-space:nowrap; justify-content:center; }
+.app-shell .device-card-footer { flex-wrap:wrap; row-gap:.5rem; }
+.export-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+@media (min-width:1161px) {
+  .app-shell .register-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:700px) {
+  .app-shell :is(.register-actions,.specimen-actions,.device-actions) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; }
+  .app-shell :is(.register-actions,.specimen-actions,.device-actions) > .button { min-height:44px; }
+}

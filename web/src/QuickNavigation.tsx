@@ -1,0 +1,14 @@
+import {useEffect,useRef,useState} from 'react'
+import FormDialog from './FormDialog'
+import {Icon} from './Icon'
+import type {Project,TaskSummary} from './types'
+type Destination={id:string;title:string;icon:string;group:string;detail:string;select:()=>void}
+export default function QuickNavigation({pages,projects,tasks,onPage,onProject,onTask,onClose}:{pages:{id:string;title:string;icon:string}[];projects:Project[];tasks:TaskSummary[];onPage:(id:string)=>void;onProject:(id:string)=>void;onTask:(pid:string,id:string)=>void;onClose:()=>void}){
+ const [query,setQuery]=useState(''),[active,setActive]=useState(0),input=useRef<HTMLInputElement>(null)
+ useEffect(()=>{input.current?.focus()},[])
+ const destinations:Destination[]=[...pages.map(page=>({...page,group:'页面',detail:page.id,select:()=>onPage(page.id)})),...projects.map(project=>({id:project.id,title:project.name,icon:'folder',group:'项目',detail:'项目空间',select:()=>onProject(project.id)})),...tasks.map(task=>({id:task.id,title:task.name,icon:'route',group:'任务',detail:projects.find(project=>project.id===task.project_id)?.name||'任务工作台',select:()=>onTask(task.project_id,task.id)}))]
+ const results=destinations.filter(item=>`${item.title} ${item.detail} ${item.group}`.toLowerCase().includes(query.trim().toLowerCase())).slice(0,24)
+ useEffect(()=>{document.getElementById(`quick-result-${active}`)?.scrollIntoView?.({block:'nearest'})},[active,query])
+ const choose=(item:Destination)=>{onClose();item.select()}
+ return <FormDialog title="快速导航" description="搜索页面、项目或任务" onClose={onClose}><div className="quick-navigation"><div className="quick-search"><Icon name="search" size={20}/><input ref={input} role="combobox" aria-label="搜索页面、项目或任务" aria-expanded="true" aria-controls="quick-results" aria-autocomplete="list" aria-activedescendant={results.length?`quick-result-${active}`:undefined} value={query} onChange={event=>{setQuery(event.target.value);setActive(0)}} onKeyDown={event=>{if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();setActive(current=>results.length?(current+(event.key==='ArrowDown'?1:-1)+results.length)%results.length:0)}else if(event.key==='Enter'&&results[active]){event.preventDefault();choose(results[active])}}} placeholder="想去哪里？"/></div><div id="quick-results" role="listbox" aria-label="导航结果" className="quick-results">{results.map((item,index)=><button key={`${item.group}-${item.id}`} id={`quick-result-${index}`} role="option" aria-selected={active===index} className={active===index?'selected':''} onMouseEnter={()=>setActive(index)} onClick={()=>choose(item)}><Icon name={item.icon} size={18}/><span><strong>{item.title}</strong><small>{item.group} / {item.detail}</small></span><Icon name="arrow" size={15}/></button>)}{!results.length&&<p className="quick-empty">没有找到对应页面、项目或任务</p>}</div><footer><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></footer></div></FormDialog>
+}

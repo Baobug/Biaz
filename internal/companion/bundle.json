@@ -1,0 +1,16 @@
+{
+  "package": "com.baiz.capture",
+  "version": 8,
+  "sha256": "d7dec071be3d64f4404c18dbc03dab2842241d51937a81c633d38ac10e31fc27",
+  "bytes": 643792,
+  "license": "AGPL-3.0",
+  "source": "android-capture/",
+  "source_sha256": "578572a93efa867d3e02ea0a1744827717114ddd108613034748902cc2b4ed29",
+  "icon_source": "web/public/brand/baize-cinnabar-c-v1.png",
+  "protocol": 2,
+  "capabilities": [
+    "capture",
+    "ui",
+    "apps"
+  ]
+}

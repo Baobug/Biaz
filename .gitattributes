@@ -1,0 +1,6 @@
+# Keep companion sources byte-for-byte identical to the embedded source digest.
+android-capture/** -text
+android-capture/vendor/** whitespace=-blank-at-eol
+*.apk binary
+*.png binary
+*.woff2 binary

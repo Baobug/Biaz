@@ -1,0 +1,145 @@
+/* Baiz product foundation. Feature styles consume the shared tokens. */
+body{font-family:var(--font-sans);font-size:14px;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+code,pre,kbd,.eyebrow,.panel-counter{font-family:var(--font-mono)}
+code{font-size:12px}::selection{background:var(--primary);color:var(--on-primary)}
+button,a,summary,input,select,textarea{outline-offset:3px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.app-shell{min-height:100dvh}
+.app-shell .main-shell{margin-left:var(--sidebar-width);min-height:100dvh;min-width:0}
+kbd{font-size:10px;border:1px solid var(--border);border-radius:3px;padding:1px 5px;min-height:19px;line-height:18px;background:var(--surface-subtle);color:var(--muted)}
+.app-shell .main-shell main{max-width:1600px;padding:33px 34px 30px;min-width:0}
+.app-shell .page-heading{margin-bottom:26px;gap:18px;align-items:center}
+.app-shell .eyebrow{font-family:var(--font-mono);font-size:10px;letter-spacing:1.3px;color:var(--muted);font-weight:400;margin-bottom:8px;line-height:1.4}
+.app-shell .page-heading h1{font-size:28px;letter-spacing:-.8px;font-weight:600;line-height:1.45}
+.app-shell .page-heading p{font-size:12px;color:var(--muted);line-height:1.9;margin-top:8px;max-width:760px}
+.app-shell .page-actions{gap:8px}
+.app-shell .button{min-height:37px;padding:8px 12px;border-radius:4px;font-size:12px;line-height:1.5;font-weight:500;border:1px solid var(--border-strong);background:var(--surface);box-shadow:none;transition:background var(--motion-fast),border-color var(--motion-fast),color var(--motion-fast)}
+.app-shell .button>svg{width:15px;height:15px}.app-shell .button:hover:not(:disabled){color:var(--text);border-color:var(--muted);background:var(--surface-subtle)}
+.app-shell .button.primary{background:var(--control-fill);color:var(--on-primary);border-color:var(--control-fill);box-shadow:none}
+.app-shell .button.primary:hover:not(:disabled){background:color-mix(in srgb,var(--control-fill) 85%,#000);border-color:transparent;color:var(--on-primary)}
+.app-shell .button.text-button{border-color:transparent;background:transparent}.app-shell .button.danger,.app-shell .danger-button{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 32%,var(--border))}
+.app-shell .icon-button{min-width:32px;min-height:32px;border-radius:4px;color:var(--muted)}.app-shell .icon-button:hover{color:var(--text);background:var(--surface-hover)}
+.app-shell input,.app-shell textarea,.app-shell select{border-radius:4px;border-color:var(--border-strong);background:var(--surface);font-size:13px;line-height:1.6;min-height:39px;padding:8px 11px}
+.app-shell input:focus,.app-shell textarea:focus,.app-shell select:focus{border-color:var(--primary);box-shadow:var(--focus-ring)}
+.app-shell input[type=checkbox],.app-shell input[type=radio]{padding:0;min-height:16px;width:16px;height:16px;accent-color:var(--control-fill);flex-shrink:0}
+/* Icons stay in normal flow so control padding cannot put text underneath them. */
+.app-shell .search-input{display:flex;align-items:center;gap:10px;max-width:390px;min-width:0;min-height:39px;padding:0 11px;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);transition:border-color var(--motion-fast),box-shadow var(--motion-fast)}
+.app-shell .search-input:focus-within{border-color:var(--primary);box-shadow:var(--focus-ring)}
+.app-shell .search-input>input{flex:1;min-width:0;min-height:37px;padding:8px 0;border:0;border-radius:0;outline:0;box-shadow:none;background:transparent;font-size:12px;text-overflow:ellipsis}
+.app-shell .search-input>input:focus{border:0;box-shadow:none}
+.app-shell .search-input>svg{position:static;width:15px;height:15px;flex-shrink:0;color:var(--muted);pointer-events:none}
+.app-shell .store-search-form{padding:20px 20px 0}
+.app-shell .store-search-input{align-items:stretch;gap:10px}
+.app-shell .store-query-field{max-width:none;min-height:42px}
+.app-shell .store-query-field>input{min-height:40px;font-size:13px}
+.app-shell .store-search-input>.button{min-height:42px;min-width:108px;white-space:nowrap}
+.app-shell .list-toolbar{margin-bottom:19px;gap:12px;flex-wrap:wrap}
+.app-shell .panel{border-radius:var(--radius);border-color:var(--border);box-shadow:none;margin-bottom:22px;background:var(--surface)}
+.app-shell .panel-heading{padding:18px 20px;gap:15px;min-height:75px;background:transparent;border-bottom:1px solid var(--border)}
+.app-shell .panel-heading h2{font-size:14px;letter-spacing:.1px;font-weight:600}.app-shell .panel-heading p{font-size:10px;letter-spacing:.25px;line-height:1.6;margin-top:5px;color:var(--muted)}
+.app-shell .panel-heading>select{font-size:11px;width:auto;min-width:130px;min-height:34px}
+.panel-counter{color:var(--muted);font-size:13px}
+.app-shell .square-icon{width:32px;height:32px;border-radius:4px;background:var(--surface-subtle);color:var(--muted);border:1px solid var(--border);box-shadow:none}
+.app-shell .square-icon>svg{width:17px;height:17px}
+.app-shell .badge{border-radius:3px;font-size:10px;font-weight:500;line-height:1.5;min-height:22px;padding:3px 7px;letter-spacing:0;background:var(--surface-subtle);border:1px solid var(--border);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.app-shell .badge.success{background:transparent;color:var(--teal);border-color:color-mix(in srgb,var(--teal) 25%,var(--border))}.app-shell .badge.active{background:var(--primary-subtle);color:var(--primary);border-color:color-mix(in srgb,var(--primary) 25%,var(--border))}
+.app-shell .badge.warning{color:var(--amber);background:color-mix(in srgb,var(--amber) 6%,var(--surface));border-color:color-mix(in srgb,var(--amber) 20%,var(--border))}.app-shell .badge.danger{background:transparent;color:var(--danger);border-color:color-mix(in srgb,var(--danger) 25%,var(--border))}
+.app-shell .type-tag,.app-shell .live-tag{border-radius:3px;font-size:10px;background:var(--surface-subtle);color:var(--muted);border:1px solid var(--border);padding:3px 7px}
+.app-shell .severity{font-family:var(--font-sans);font-size:10px;font-weight:500;border-radius:3px;padding:3px 6px;line-height:1.5}
+.app-shell .validation-tag{border-radius:3px;border:1px solid var(--border);padding:4px 7px;font-size:10px;gap:5px;background:var(--surface-subtle)}
+.app-shell .empty{padding:44px 24px}.app-shell .empty-icon{width:42px;height:42px;border-radius:6px;box-shadow:none;background:var(--surface-subtle);color:var(--muted);margin-bottom:14px}
+.app-shell .empty-icon>svg{width:21px;height:21px}.app-shell .empty h3{font-size:14px;font-weight:500}.app-shell .empty>p{font-size:12px;line-height:1.9;color:var(--muted)}
+.app-shell .integration-capability{border:0;border-left:2px solid var(--border-strong);border-radius:0;background:transparent;padding:4px 0 4px 15px;margin:0 0 24px;gap:11px}
+.app-shell .integration-capability>svg{display:none}.app-shell .integration-capability strong{font-size:12px;font-weight:500;color:var(--text)}.app-shell .integration-capability p{font-size:11px;line-height:1.8;margin-top:4px}
+.app-shell .integration-capability>.live-tag{background:var(--surface);margin:2px 0 0}
+.app-shell .integration-error,.app-shell .integration-notice,.app-shell .error-banner,.app-shell .queue-notice{border-radius:4px;font-size:12px;box-shadow:none}
+.app-shell .integration-notice{background:color-mix(in srgb,var(--teal) 5%,var(--surface));border-color:color-mix(in srgb,var(--teal) 24%,var(--border));color:var(--teal)}
+.app-shell .workspace-context-bar{border:0;border-bottom:1px solid var(--border);border-radius:0;padding:0 0 22px;margin:0 0 27px;background:transparent;gap:17px}
+.app-shell .workspace-context-bar>label{font-size:11px;gap:7px;max-width:330px}.app-shell .workspace-context-bar select{font-size:12px;background:var(--surface);border-color:var(--border);min-height:38px}
+.app-shell .context-scope-label{font-size:10px;color:var(--muted);margin-left:auto}
+.app-shell .segmented{background:var(--surface-subtle);border:1px solid var(--border);border-radius:4px;padding:3px;box-shadow:none}
+.app-shell .segmented>button{border:1px solid transparent;border-radius:2px;font-size:12px;min-height:31px;padding:6px 11px;color:var(--muted);box-shadow:none}
+.app-shell .segmented>button.selected{background:var(--surface);border-color:var(--border);box-shadow:0 1px 2px #00000005;color:var(--text)}
+.app-shell .tabs,.app-shell .runtime-tabs{border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent;gap:15px;padding:0;box-shadow:none;overflow-x:auto;flex-wrap:nowrap}
+.app-shell .tabs>button,.app-shell .runtime-tabs>button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;min-height:45px;padding:10px 3px;white-space:nowrap;color:var(--muted);font-size:12px;box-shadow:none}
+.app-shell .tabs>button.selected,.app-shell .runtime-tabs>button.selected{border-bottom-color:var(--text);color:var(--text);background:transparent;box-shadow:none}
+.app-shell .tabs>button>span{background:var(--surface-subtle);color:var(--muted);border:1px solid var(--border);border-radius:3px;font-family:var(--font-mono);font-size:9px}
+.app-shell .modal-backdrop{background:#10172380;backdrop-filter:blur(3px);z-index:150}
+.app-shell .modal{border-radius:8px;border:1px solid var(--border-strong);box-shadow:0 24px 90px #00000035;background:var(--surface)}
+.app-shell .modal-header{padding:24px 26px 20px;background:var(--surface);border-bottom:1px solid var(--border)}
+.app-shell .modal-header h2{font-size:20px;letter-spacing:-.4px;font-weight:600}.app-shell .modal-header p{font-size:12px;line-height:1.8;margin-top:7px}
+.app-shell .modal-fields{padding:23px 26px;gap:19px}.app-shell .modal-fields>label,.app-shell .modal-fields label{font-size:12px;font-weight:500;gap:8px}
+.app-shell .modal-footer{padding:17px 26px;border-top:1px solid var(--border);background:var(--surface-subtle)}
+.app-shell .field-hint,.app-shell .form-notice{font-size:11px;line-height:1.85;font-weight:400}.app-shell .form-notice{border-radius:4px;background:var(--surface-subtle);color:var(--muted);border-color:var(--border)}
+.app-shell .direction-picker>label{border-radius:5px;padding:15px 13px;min-width:0}.app-shell .direction-picker>label.selected{background:var(--primary-subtle);border-color:var(--primary)}
+.app-shell .direction-picker strong{font-size:13px}.app-shell .direction-picker small{font-size:11px;line-height:1.8}
+.app-shell .toast{border-radius:5px;box-shadow:0 10px 45px #00000020;background:var(--surface);border:1px solid var(--border-strong);font-size:13px;z-index:220}
+.app-shell .app-footer{padding:18px 34px;gap:15px;margin-top:15px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:9px;letter-spacing:.25px;color:var(--muted)}
+.app-shell .app-footer>span:last-child{font-size:8px;letter-spacing:1px}.segment-completed{background:var(--text)}.segment-running{background:var(--primary)}.segment-queued{background:var(--amber)}.segment-other{background:var(--border-strong)}
+/* Research, assets, queues, configuration and task details use one hierarchy. */
+.app-shell .projects-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}.app-shell .project-card{border-radius:6px;box-shadow:none;background:var(--surface);border-color:var(--border);padding:22px;min-width:0}
+.app-shell .project-card.current-project{border-color:var(--border-strong);box-shadow:inset 3px 0 var(--primary)}
+.app-shell .project-card-top{margin-bottom:20px}.app-shell .project-card h2{font-size:18px;line-height:1.6;letter-spacing:-.25px}.app-shell .project-card>p{font-size:12px;line-height:1.8;min-height:22px;color:var(--muted)}
+.app-shell .scope-label{font-size:10px;font-weight:500;letter-spacing:.6px;margin-top:22px;color:var(--muted)}
+.app-shell .scope-list code{border-radius:3px;background:var(--surface-subtle);font-size:11px;border-color:var(--border)}
+.app-shell .project-device-summary{background:transparent;border-radius:0;border:0;border-top:1px solid var(--border);padding:13px 0;font-size:11px;line-height:1.8}
+.app-shell .project-management-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(34px,.6fr));gap:6px;margin-top:auto;padding:14px 0 0;align-items:center}.app-shell .project-management-actions>.button{width:100%;min-width:0;font-size:11px;min-height:35px;padding:7px 4px;white-space:nowrap}
+.app-shell .device-grid{padding:18px;gap:16px}.app-shell .device-card{border-radius:5px;padding:19px;border-color:var(--border);background:transparent;box-shadow:none}.app-shell .device-card-heading h3{font-size:14px;font-weight:500}.app-shell .device-state{font-size:10px}
+.app-shell .device-facts{gap:12px}.app-shell .device-facts dt{font-size:11px}.app-shell .device-facts dd{font-size:12px}.app-shell .device-facts code{font-family:var(--font-mono);font-size:11px}
+.app-shell .device-card-footer .button{font-size:11px;min-height:34px;border-radius:4px}.app-shell .device-card-footer>span{font-size:11px}
+.app-shell .emulator-manager .panel,.app-shell .emulator-card,.app-shell .avd-card{border-radius:5px;box-shadow:none}
+.app-shell .store-app-icon{border-radius:7px;border-color:var(--border);background:var(--surface-subtle)}
+.app-shell .intel-category-grid{gap:9px}.app-shell .intel-category{border-radius:4px;padding:14px 13px;border-color:var(--border);box-shadow:none;background:var(--surface)}
+.app-shell .intel-category.selected{background:var(--primary-subtle);border-color:var(--primary)}.app-shell .intel-category .square-icon{display:none}.app-shell .intel-category strong{font-size:12px;font-weight:500}.app-shell .intel-category small{font-size:10px}.app-shell .intel-category>b{font-family:var(--font-mono);font-size:22px;font-weight:400}
+.app-shell .intel-record{border-radius:5px;border-color:var(--border);background:var(--surface);box-shadow:none}.app-shell .intel-record-heading{gap:12px}.app-shell .intel-record-heading h3{font-size:14px;font-weight:500}.app-shell .intel-record-value{font-family:var(--font-mono);font-size:12px;border-radius:4px;background:var(--surface-subtle);border-color:var(--border)}
+.app-shell .intel-record-meta,.app-shell .intel-record-footer{font-size:11px}.app-shell .intel-scope-note{font-size:11px;background:var(--surface-subtle);border-radius:4px;color:var(--muted);border-color:var(--border)}
+.app-shell .queue-running-card,.app-shell .queue-module-card,.app-shell .queue-task-card,.app-shell .queue-available{border-radius:5px;box-shadow:none;border-color:var(--border);background:var(--surface)}
+.app-shell .queue-position-number{font-family:var(--font-mono);font-size:12px;border-radius:3px;background:var(--surface-subtle);color:var(--muted);border-color:var(--border)}
+.app-shell .queue-module-body h3{font-size:14px;font-weight:500}.app-shell .queue-module-body p{font-size:11px}.app-shell .queue-module-actions>.button{font-size:11px;min-height:33px}
+.app-shell .runtime-layout{grid-template-columns:minmax(225px,.7fr) minmax(0,1.8fr);gap:20px}.app-shell .runtime-items{padding:8px;gap:4px}.app-shell .runtime-item{border-radius:4px;box-shadow:none;padding:15px 12px;border-color:transparent}.app-shell .runtime-item.selected{border-color:var(--border);background:var(--surface-subtle);box-shadow:inset 2px 0 var(--primary)}
+.app-shell .runtime-item strong{font-size:12px;font-weight:500}.app-shell .runtime-item p{font-size:11px}.app-shell .runtime-item>code{font-size:10px;line-height:1.9}
+.app-shell .runtime-form{padding:23px}.app-shell .runtime-form label{font-size:12px}.app-shell .runtime-notice,.app-shell .runtime-policy-note{border-radius:4px;font-size:11px;background:var(--surface-subtle);border-color:var(--border);color:var(--muted)}
+.app-shell .runtime-code{font-family:var(--font-mono);font-size:11px;line-height:1.8;border-radius:4px;background:var(--surface-subtle)}
+.app-shell .defaults-item,.app-shell .defaults-card,.app-shell .runtime-environment-summary{border-radius:5px;box-shadow:none;background:var(--surface);border-color:var(--border)}
+.app-shell .task-traffic-link,.app-shell .task-sample-summary,.app-shell .task-device-section,.app-shell .task-contract{border-radius:5px;box-shadow:none;border-color:var(--border);background:var(--surface)}
+.app-shell .simulation-notice{border-radius:4px;background:var(--surface-subtle);border-color:var(--border);color:var(--muted);font-size:11px;line-height:1.9}
+.app-shell .graph-node{border-radius:5px;box-shadow:none;border-color:var(--border-strong);background:var(--surface)}.app-shell .graph-node.current,.app-shell .graph-node.running{box-shadow:inset 0 2px var(--primary);background:var(--primary-subtle)}
+.app-shell .graph-node h3{font-size:13px;line-height:1.8;font-weight:500}.app-shell .graph-node>p{font-size:11px;line-height:1.9}.app-shell .graph-connections{color:var(--muted);opacity:.4}
+.app-shell .evidence-card,.app-shell .finding-card,.app-shell .audit-environment{border-radius:5px;box-shadow:none;background:var(--surface);border-color:var(--border)}
+.app-shell .finding-heading h3{font-size:14px;font-weight:500}.app-shell .finding-card>p{font-size:12px;line-height:1.9}.app-shell .markdown{font-size:13px;line-height:1.95}.app-shell .markdown h2{font-size:18px}.app-shell .markdown h3{font-size:15px}.app-shell .markdown pre{font-size:12px;line-height:1.8;border-radius:4px;background:var(--surface-subtle)}
+.app-shell .chat-message .markdown{border-radius:5px}.app-shell .chat-form textarea{border-radius:4px}
+.app-shell .traffic-workbench{border-radius:5px}.app-shell .traffic-summary strong{font-family:var(--font-mono);font-size:26px;font-weight:400}.app-shell .traffic-summary{font-size:11px}
+.app-shell .traffic-toolbar{padding:13px 15px;gap:9px}.app-shell .traffic-toolbar>select{font-size:11px;min-height:35px;max-width:210px}.app-shell .traffic-table{font-size:11px}.app-shell .traffic-table th{font-family:var(--font-mono);font-size:9px;letter-spacing:.2px;background:var(--surface-subtle)}
+.app-shell .traffic-table th,.app-shell .traffic-table td{padding:9px 11px;height:36px}.app-shell .traffic-row-select{font-size:11px}.app-shell .traffic-message>pre{font-family:var(--font-mono);font-size:11px;line-height:1.9}.app-shell .traffic-message>header{font-family:var(--font-mono);font-size:10px}.app-shell .traffic-inspector dl,.app-shell .traffic-inspector pre{font-size:11px}
+.app-shell .traffic-collections.segmented{margin:12px 15px 0}.app-shell .traffic-detail-state{font-size:10px}.app-shell .traffic-coverage{font-size:11px}
+/* Command palette is an actual, keyboard-operable navigator. */
+.app-shell .modal:has(.quick-navigation){max-width:600px}.app-shell .modal:has(.quick-navigation) .modal-header{padding:19px 21px 15px}.app-shell .modal:has(.quick-navigation) .modal-header h2{font-size:16px}.app-shell .modal:has(.quick-navigation) .modal-header p{font-size:11px}
+.quick-search{display:flex;align-items:center;gap:13px;padding:9px 20px;border-bottom:1px solid var(--border);color:var(--muted)}.quick-search>svg{flex-shrink:0}.app-shell .quick-search>input{flex:1;min-width:0;border:0;box-shadow:none;outline:0;min-height:45px;padding:6px 0;font-size:15px;background:transparent}
+.quick-results{padding:8px;max-height:min(430px,55vh);overflow:auto;overscroll-behavior:contain}.quick-results>button{width:100%;border:1px solid transparent;background:transparent;text-align:left;display:flex;align-items:center;gap:13px;padding:11px 13px;border-radius:4px;min-height:58px;color:var(--text)}.quick-results>button.selected{background:var(--primary-subtle);border-color:color-mix(in srgb,var(--primary) 22%,var(--border))}.quick-results>button>span{flex:1;min-width:0}.quick-results strong{display:block;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.quick-results small{display:block;font-size:10px;color:var(--muted);margin-top:4px}.quick-results>button>svg{color:var(--muted)}.quick-empty{padding:35px 20px;text-align:center;font-size:13px;color:var(--muted)}
+.quick-navigation>footer{display:flex;gap:18px;padding:12px 20px;border-top:1px solid var(--border);font-size:10px;color:var(--muted);background:var(--surface-subtle)}.quick-navigation>footer>span{display:flex;align-items:center;gap:4px}
+/* Responsive and reduced-motion behavior belong to the foundation. */
+@media(max-width:1040px){.app-shell .main-shell main{padding:28px 25px}.app-shell .runtime-layout{grid-template-columns:minmax(0,1fr)}.app-shell .app-footer{padding:17px 25px}}
+@media(max-width:760px){
+ .app-shell .main-shell{margin-left:0}
+ .app-shell .main-shell main{padding:25px 18px 20px}.app-shell .page-heading{align-items:flex-start;gap:16px;margin-bottom:22px;flex-wrap:wrap}.app-shell .page-heading h1{font-size:25px;letter-spacing:-.5px}.app-shell .page-heading p{font-size:12px;line-height:1.9}.app-shell .page-actions{flex-wrap:wrap;gap:7px}.app-shell .page-heading>.page-actions:empty{display:none}.app-shell .eyebrow{font-size:9px;line-height:1.5}.app-shell .button{min-height:42px;font-size:12px;padding:9px 11px}.app-shell .icon-button{min-height:38px;min-width:38px}.app-shell input,.app-shell textarea,.app-shell select{font-size:16px;min-height:43px}.app-shell .search-input{max-width:100%;width:100%;min-height:45px}.app-shell .search-input>input{font-size:16px;min-height:43px}.app-shell .store-search-form{padding:16px 16px 0}.app-shell .store-search-input>.button{min-height:45px}.app-shell .list-toolbar{gap:11px;margin-bottom:17px}
+ .app-shell .panel{margin-bottom:18px}.app-shell .panel-heading{padding:16px;gap:12px;flex-wrap:wrap;min-height:72px}.app-shell .panel-heading h2{font-size:14px}.app-shell .panel-heading p{font-size:10px}.app-shell .panel-heading>select{min-height:40px;min-width:130px;max-width:100%;font-size:12px}.app-shell .empty{padding:35px 20px}.app-shell .empty>p{font-size:12px}.app-shell .empty h3{font-size:14px}.app-shell .integration-capability{padding-left:12px;margin-bottom:20px}.app-shell .integration-capability p{font-size:12px}.app-shell .workspace-context-bar{gap:12px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:23px}.app-shell .workspace-context-bar>label{min-width:0;max-width:100%;flex-basis:100%}.app-shell .context-scope-label{margin-left:0;max-width:100%;padding:0;font-size:10px}.app-shell .workspace-context-bar select{font-size:14px;min-height:42px}.app-shell .device-grid{padding:14px;gap:14px}.app-shell .device-card{padding:16px}.app-shell .device-card-footer>div{flex-wrap:wrap;gap:7px}.app-shell .device-card-footer .button{min-height:40px;font-size:11px}.app-shell .project-card{padding:19px}.app-shell .project-card h2{font-size:17px}.app-shell .project-management-actions>.button{min-height:40px}.app-shell .intel-category{padding:12px;gap:8px}.app-shell .intel-category strong{font-size:12px}.app-shell .intel-category>b{font-size:21px}.app-shell .intel-record-heading h3{font-size:14px}.app-shell .intel-record-meta{font-size:11px}.app-shell .runtime-form{padding:18px}.app-shell .runtime-form label{font-size:12px}.app-shell .runtime-tabs>button,.app-shell .tabs>button{min-height:44px;font-size:12px}.app-shell .queue-module-actions>.button{min-height:40px}.app-shell .graph-node{padding:16px}.app-shell .graph-node h3{font-size:13px}.app-shell .graph-node>p{font-size:12px}
+ .app-shell .traffic-toolbar{padding:12px}.app-shell .traffic-toolbar>select{font-size:12px;min-height:42px;max-width:100%}.app-shell .traffic-collections.segmented{margin:12px 12px 0;max-width:calc(100% - 24px)}.app-shell .traffic-summary{gap:12px 17px;font-size:10px}.app-shell .traffic-summary strong{font-size:25px}.app-shell .traffic-table{font-size:11px}.app-shell .traffic-collections.segmented>button{font-size:11px;min-height:40px;padding:7px}.app-shell .traffic-message>pre{font-size:11px}.app-shell .traffic-detail-state{font-size:10px}
+ .app-shell .modal-backdrop{padding:12px}.app-shell .modal{border-radius:7px;max-height:calc(100dvh - 24px)}.app-shell .modal-header{padding:20px}.app-shell .modal-header h2{font-size:19px}.app-shell .modal-fields{padding:21px 20px;gap:18px}.app-shell .modal-footer{padding:16px 20px}.app-shell .modal-fields label{font-size:13px}.app-shell .field-hint{font-size:11px}.app-shell .direction-picker small{font-size:11px}.app-shell .modal .modal-footer .button{font-size:12px;min-height:43px}.app-shell .toast{font-size:12px;max-width:calc(100% - 28px)}.app-shell .app-footer{padding:16px 18px;font-size:8px;flex-wrap:wrap;gap:7px;margin-top:6px}.app-shell .app-footer>span:last-child{font-size:7px;letter-spacing:.5px}
+ .quick-search{padding:8px 17px}.app-shell .quick-search>input{font-size:16px}.quick-results{max-height:45vh}.quick-results>button{min-height:62px}.quick-results strong{font-size:14px}.quick-results small{font-size:11px}.quick-navigation>footer{gap:12px;padding:11px 17px;font-size:9px}.quick-navigation kbd{font-size:9px}
+}
+@media(max-width:400px){.app-shell .project-management-actions{gap:4px}.app-shell .project-management-actions>.button{padding-inline:3px}}
+@media(max-width:450px){.app-shell .store-query-field{flex-basis:100%}.app-shell .store-search-input>.button{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.app-shell .project-management-actions>.project-enter{background:var(--primary-subtle);color:var(--primary);border-color:color-mix(in srgb,var(--primary) 35%,var(--border))}
+@media(min-width:761px){
+ .app-shell .modal:has(.direction-picker){max-width:760px}
+ .app-shell .modal:has(.direction-picker) .modal-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+ .app-shell .modal:has(.direction-picker) .modal-fields>:not(label){grid-column:1/-1}
+ .app-shell .modal:has(.direction-picker) .modal-fields>label:has(input[maxlength='2048']){grid-column:1/-1}
+}
+.app-shell .modal:has(.direction-picker) .modal-header{position:sticky;top:0;z-index:3}
+.app-shell .modal:has(.direction-picker) .modal-footer{position:sticky;bottom:0;z-index:3}
+
+.brand-mark{display:block;object-fit:contain;flex-shrink:0}

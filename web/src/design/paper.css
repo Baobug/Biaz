@@ -1,0 +1,440 @@
+/* Shared typography and surfaces for the workbench. Domain-specific layouts
+   retain their own breakpoints, scroll containers and interaction states. */
+.app-shell {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--primary-subtle);
+  color: var(--text);
+}
+
+.app-shell .page-heading {
+  align-items: flex-end;
+  padding: 0 0 19px;
+  margin-bottom: clamp(19px, 2vw, 32px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.app-shell .page-heading .eyebrow,
+.app-shell .panel-heading .eyebrow {
+  display: none;
+}
+
+.app-shell .page-heading h1,
+.app-shell .modal-header h2,
+.app-shell .panel-heading h2,
+.app-shell .workbench-section-heading h2,
+.app-shell .markdown :is(h1, h2) {
+  font-family: var(--font-display);
+  font-weight: 650;
+}
+
+.app-shell .page-heading h1 {
+  color: var(--text);
+  font-size: clamp(30px, 3.3vw, 46px);
+  letter-spacing: -.045em;
+  line-height: 1.22;
+}
+
+.app-shell .page-heading p {
+  max-width: 78ch;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.app-shell .page-actions {
+  align-self: end;
+}
+
+.app-shell .panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top-color: var(--rule);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.app-shell .panel-heading {
+  padding: 16px var(--ui-panel-inset);
+  min-height: 64px;
+  background: var(--surface);
+}
+
+.app-shell :is(.panel-heading, .workbench-section-heading) h2 {
+  font-size: 20px;
+  line-height: 1.45;
+  letter-spacing: -.025em;
+}
+
+.app-shell .panel-heading p {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.65;
+  letter-spacing: normal;
+}
+
+.app-shell .empty {
+  padding: clamp(28px, 4vw, 52px) var(--ui-panel-inset);
+}
+
+.app-shell .empty-icon,
+.app-shell .workbench-card-icon,
+.app-shell .square-icon {
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.app-shell .empty-icon {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 11px;
+}
+
+.app-shell .empty h3 {
+  font: 600 19px/1.5 var(--font-display);
+  color: var(--text);
+}
+
+.app-shell .empty p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Keep semantic status colors while removing repeated boxes around small labels. */
+.app-shell .badge[class] {
+  min-height: 24px;
+  padding: 2px 1px;
+  gap: 6px;
+  background: transparent;
+  border-color: transparent;
+  font-size: 12px;
+}
+
+.app-shell .badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.app-shell :is(.type-tag, .live-tag, .validation-tag, .card-badge, .device-state, .severity) {
+  border-radius: 2px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.app-shell .button {
+  box-shadow: none;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.app-shell .button.primary {
+  background: var(--control-fill);
+  border-color: var(--control-fill);
+  color: var(--on-primary);
+}
+
+.app-shell .button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--control-fill) 84%, black);
+  border-color: transparent;
+  color: var(--on-primary);
+}
+
+.app-shell :is(.search-input, textarea, select, input:not([type=checkbox]):not([type=radio]):not([type=range])) {
+  border-radius: var(--radius);
+}
+
+.app-shell :is(textarea, select, input):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+.app-shell .search-input:focus-within {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+.app-shell .search-input > input:focus-visible {
+  outline: 0;
+}
+
+.app-shell :is(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.app-shell .segmented {
+  border: 0;
+  background: var(--surface-subtle);
+  border-radius: var(--radius);
+  gap: 1px;
+  padding: 2px;
+}
+
+.app-shell .segmented > button {
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--muted);
+  box-shadow: none;
+}
+
+.app-shell .segmented > button:is(.selected, [aria-pressed=true]) {
+  color: var(--on-ink);
+  border-color: var(--ink-fill);
+  background: var(--ink-fill);
+}
+
+.app-shell :is(.tabs, .runtime-tabs) {
+  gap: clamp(8px, 1.4vw, 22px);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.app-shell :is(.tabs, .runtime-tabs) > button {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.app-shell :is(.tabs, .runtime-tabs) > button:is(.selected, [aria-selected=true]) {
+  color: var(--primary);
+  background: transparent;
+  border-bottom: 2px solid var(--primary);
+}
+
+/* Project and task scope stay together on every scoped page. */
+.app-shell .workspace-context-bar {
+  padding-bottom: 15px;
+  border-bottom-style: dashed;
+}
+
+.app-shell .workspace-context-bar label {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.app-shell :is(.traffic-table, .guard-table, .table-scroll table, .markdown table) {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell :is(.traffic-table, .guard-table, .table-scroll table, .markdown table) th {
+  background-color: var(--surface-subtle);
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.app-shell .ui-disclosure {
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.app-shell .ui-disclosure > summary {
+  min-height: 44px;
+}
+
+.app-shell :is(.device-card, .runtime-item, .workbench-card, .report-archives, .queue-card,
+  .task-device-card, .guard-entry, .operation-audit-record, .audit-environment,
+  .device-environment-settings, .report-final-files) {
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.app-shell :is(.integration-capability, .integration-notice, .integration-error, .error-banner, .queue-notice) {
+  border-radius: var(--radius);
+}
+
+.app-shell .integration-capability {
+  padding: 5px 0 5px 13px;
+  border-left: 2px solid var(--border-strong);
+  background: transparent;
+}
+
+.app-shell .markdown {
+  line-height: 1.85;
+}
+
+.app-shell .markdown h1 {
+  font-size: clamp(22px, 2vw, 30px);
+}
+
+.app-shell .markdown h2 {
+  font-size: clamp(19px, 1.6vw, 23px);
+}
+
+.app-shell :is(.markdown pre, .runtime-code, .operation-audit-code, .guard-command) {
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+}
+
+.app-shell .modal-backdrop {
+  background: var(--scrim);
+  backdrop-filter: none;
+}
+
+.app-shell .modal {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  box-shadow: var(--dialog-shadow);
+}
+
+.app-shell .modal-header {
+  padding-block: 20px 17px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+
+.app-shell .modal-header h2 {
+  font-size: 26px;
+  letter-spacing: -.035em;
+  line-height: 1.45;
+}
+
+.app-shell .modal-footer {
+  background: var(--surface-subtle);
+}
+
+@media (max-width: 760px) {
+  .app-shell .page-heading {
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+  .app-shell .page-heading h1 {
+    font-size: 30px;
+  }
+  .app-shell .panel-heading h2 {
+    font-size: 18px;
+  }
+  .app-shell .page-actions {
+    align-self: start;
+  }
+  .app-shell :is(.segmented, .runtime-tabs, .tabs) > button,
+  .app-shell .modal-footer .button {
+    min-height: 44px;
+  }
+  .app-shell .modal-header h2 {
+    font-size: 22px;
+  }
+}
+
+/* Keep the executor status and the action that refreshes it together. */
+.runtime-status-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+@media (max-width: 760px) {
+  .runtime-status-actions {
+    grid-column: 2;
+    justify-content: space-between;
+  }
+}
+
+/* Keep configuration labels beside their values, like a two-column form.
+   Large catalog editors keep their own toolbar and full-width list. */
+@media (min-width: 960px) {
+  .app-shell main[data-page=settings] > .panel:has(> :is(.setting-row, .work-directory-settings, .download-source-settings, .runtime-status)) {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr);
+    gap: 14px clamp(24px, 4vw, 68px);
+    margin: 0;
+    padding: 26px 0;
+    border: 0;
+    border-bottom: 1px solid var(--border-strong);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .app-shell main[data-page=settings] .panel-heading:has(+ :is(.setting-row, .work-directory-settings, .download-source-settings, .runtime-status)) {
+    display: block;
+    grid-column: 1;
+    align-self: start;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .app-shell main[data-page=settings] > .panel:has(> :is(.setting-row, .work-directory-settings, .download-source-settings, .runtime-status)) > :not(.panel-heading) {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .app-shell main[data-page=settings] > .panel > :is(.setting-row, .work-directory-settings, .download-source-settings, .runtime-status) {
+    margin: 0;
+    padding: 0;
+  }
+
+  .app-shell main[data-page=settings] .panel-heading .panel-actions {
+    max-width: none;
+    margin-top: 12px;
+  }
+
+  .app-shell main[data-page=settings] .panel-heading:has(+ :is(.setting-row, .work-directory-settings, .download-source-settings, .runtime-status)) h2 {
+    font-size: 23px;
+  }
+}
+
+.app-shell :is(.download-source-choice, .sdk-device-section, .sdk-environment, .queue-task-card, .queue-stage) {
+  border-radius: var(--radius);
+}
+
+.app-shell :is(.queue-board-heading, .queue-detail-heading) h2 {
+  color: var(--text);
+  font: 650 20px/1.45 var(--font-display);
+}
+
+.app-shell .queue-board-heading h2 > span {
+  font-family: var(--font-sans);
+}
+
+.app-shell :is(.device-facts, .task-execution-facts) dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.app-shell .stats-grid:not(.metrics-row) {
+  gap: 0;
+  border-block: 1px solid var(--border-strong);
+}
+
+.app-shell .stats-grid:not(.metrics-row) > .stat-card {
+  padding: 15px clamp(12px, 1.6vw, 22px) 17px;
+  background: var(--surface);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.app-shell .stats-grid:not(.metrics-row) > .stat-card + .stat-card {
+  border-inline-start: 1px solid var(--border);
+}
+
+.app-shell .stats-grid:not(.metrics-row) .stat-number {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+
+@media (max-width: 760px) {
+  .app-shell .stats-grid:not(.metrics-row) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+  .app-shell .stats-grid:not(.metrics-row) > .stat-card + .stat-card {
+    border-inline: 0;
+  }
+}

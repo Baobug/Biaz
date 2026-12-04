@@ -1,0 +1,127 @@
+[
+  {
+    "id": "glm",
+    "name": "智谱 GLM",
+    "short_name": "GLM",
+    "base_url": "https://open.bigmodel.cn/api/paas/v4",
+    "api_format": "chat_completions",
+    "auth_mode": "bearer",
+    "featured": true,
+    "docs_url": "https://docs.bigmodel.cn/cn/guide/develop/openai/introduction",
+    "note": "默认使用智谱开放平台通用 API；Coding Plan 请按套餐文档修改地址。模型列表未开放时可手工填写模型 ID。",
+    "billing_mode": "usage"
+  },
+  {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "short_name": "DeepSeek",
+    "base_url": "https://api.deepseek.com",
+    "api_format": "chat_completions",
+    "auth_mode": "bearer",
+    "featured": true,
+    "docs_url": "https://api-docs.deepseek.com/",
+    "note": "使用官方 OpenAI 兼容接口；可用模型以当前 Key 获取的列表为准。",
+    "billing_mode": "usage"
+  },
+  {
+    "id": "openai",
+    "name": "OpenAI / GPT",
+    "short_name": "GPT",
+    "base_url": "https://api.openai.com/v1",
+    "api_format": "responses",
+    "auth_mode": "bearer",
+    "featured": true,
+    "docs_url": "https://developers.openai.com/api/docs/guides/migrate-to-responses",
+    "note": "默认使用官方 Responses API，也可按实际接口切换 Chat Completions。",
+    "billing_mode": "usage"
+  },
+  {
+    "id": "xai",
+    "name": "xAI / Grok",
+    "short_name": "Grok",
+    "base_url": "https://api.x.ai/v1",
+    "api_format": "responses",
+    "auth_mode": "bearer",
+    "featured": true,
+    "docs_url": "https://docs.x.ai/developers/rest-api-reference/inference/models",
+    "note": "默认使用 Responses API；模型列表与调用权限以当前 xAI Key 为准。",
+    "billing_mode": "usage"
+  },
+  {
+    "id": "qwen",
+    "name": "阿里百炼 / Qwen",
+    "short_name": "Qwen",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "api_format": "chat_completions",
+    "auth_mode": "bearer",
+    "featured": true,
+    "docs_url": "https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope",
+    "note": "默认北京兼容入口。若控制台提供工作区专属域名，请替换 Base URL；地址地域需与 API Key 一致。",
+    "billing_mode": "usage"
+  },
+  {
+    "id": "kimi",
+    "name": "Kimi / Moonshot 通用 API",
+    "short_name": "Kimi",
+    "base_url": "https://api.moonshot.cn/v1",
+    "api_format": "chat_completions",
+    "auth_mode": "bearer",
+    "featured": true,
+    "billing_mode": "usage",
+    "docs_url": "https://platform.kimi.com/docs/get-api-key",
+    "note": "使用 Kimi 开放平台的按量 API Key；与 Kimi Code 会员 Key 分开。海外账户请按控制台替换为海外地址，模型以当前 Key 的可用列表为准。"
+  },
+  {
+    "id": "glm-coding-plan",
+    "name": "智谱 GLM Coding Plan",
+    "short_name": "GLM Coding Plan",
+    "base_url": "https://open.bigmodel.cn/api/coding/paas/v4",
+    "api_format": "chat_completions",
+    "auth_mode": "bearer",
+    "featured": true,
+    "billing_mode": "subscription",
+    "docs_url": "https://docs.bigmodel.cn/cn/coding-plan/quick-start",
+    "note": "使用 GLM Coding Plan 套餐 Key 与专用 Chat Completions 入口；请勿与通用 /api/paas/v4 地址混用。模型权限与额度以你的套餐为准。"
+  },
+  {
+    "id": "qwen-coding-plan",
+    "name": "Qwen / 百炼 Coding Plan",
+    "short_name": "Qwen Coding Plan",
+    "base_url": "https://coding.dashscope.aliyuncs.com/v1",
+    "api_format": "chat_completions",
+    "auth_mode": "bearer",
+    "featured": true,
+    "billing_mode": "subscription",
+    "docs_url": "https://help.aliyun.com/zh/model-studio/coding-plan",
+    "note": "使用百炼 Coding Plan 专用 Key（sk-sp-）和国内套餐地址；与通用百炼 Key、计费入口分开。国际版请使用相应控制台地址，模型以套餐授权为准。"
+  },
+  {
+    "id": "kimi-code",
+    "name": "Kimi Code 会员",
+    "short_name": "Kimi Code",
+    "base_url": "https://api.kimi.com/coding/v1",
+    "api_format": "responses",
+    "auth_mode": "bearer",
+    "featured": true,
+    "billing_mode": "subscription",
+    "docs_url": "https://www.kimi.com/code/docs/",
+    "note": "使用 Kimi Code 会员 API Key，默认国内 Responses 入口；不要使用 Kimi 开放平台按量 Key。海外会员按官方文档改用 api.kimi.ai，模型 ID 与上下文权限以会员档位为准。"
+  },
+  {
+    "id": "anthropic",
+    "name": "Anthropic / Claude",
+    "short_name": "Claude",
+    "base_url": "https://api.anthropic.com/v1",
+    "api_format": "anthropic_messages",
+    "auth_mode": "x-api-key",
+    "note": "原生 Messages，使用 x-api-key 鉴权"
+  },
+  {
+    "id": "custom",
+    "name": "自定义兼容服务",
+    "base_url": "",
+    "api_format": "chat_completions",
+    "auth_mode": "auto",
+    "note": "支持自建服务和兼容网关，选择实际支持的 API 协议"
+  }
+]

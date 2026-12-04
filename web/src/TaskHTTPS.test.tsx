@@ -1,0 +1,15 @@
+import {render,screen,fireEvent,waitFor} from '@testing-library/react'
+import {describe,it,expect,vi} from 'vitest'
+import TaskHTTPS from './TaskHTTPS'
+import type {Task} from './types'
+const task={id:'t',https_mode:'auto',status:'running',device_capture:{https:{mode:'auto',certificate:'installed_system',trust:'verified',decryption:'awaiting_app',decrypted:0}}} as Task
+describe('HTTPS readiness',()=>{
+ it('does not relabel historical aggregate errors as definite handshake failures',()=>{render(<TaskHTTPS task={{...task,device_capture:{...task.device_capture!,https:{...task.device_capture!.https!,decryption:'partial',decrypted:77,failures:3}}}}/>);expect(screen.getByText(/3 次采集异常（旧统计，含准备期暂缓）/)).toBeInTheDocument();expect(screen.queryByText(/次握手失败/)).not.toBeInTheDocument()})
+ it('shows startup holds separately from real TLS handshake failures',()=>{render(<TaskHTTPS task={{...task,device_capture:{...task.device_capture!,https:{...task.device_capture!.https!,decryption:'decrypted',decrypted:77,preparation_blocked:3,failures:0}}}}/>);expect(screen.getByText(/准备期间暂缓 3 次连接（保留历史记录）/)).toBeInTheDocument();expect(screen.queryByText(/次握手失败/)).not.toBeInTheDocument()})
+ it('distinguishes a missing control reply from certificate rejection',()=>{render(<TaskHTTPS task={{...task,device_capture:{...task.device_capture!,https:{mode:'auto',certificate:'device_managed',trust:'unconfirmed',decryption:'blocked',decrypted:0,trust_error:'设备自检回执未响应，证书是否受信任尚未确认'}}}}/>);expect(screen.getByText('自检回执未确认')).toBeInTheDocument();expect(screen.getByText(/设备自检回执未响应/)).toBeInTheDocument();expect(screen.queryByRole('button',{name:'已在测试 App 配置信任，尝试解密'})).not.toBeInTheDocument()})
+ it('keeps certificate trust separate from actual App decryption',()=>{render(<TaskHTTPS task={task}/>);expect(screen.getByText('系统 TLS 信任已验证')).toBeInTheDocument();expect(screen.getByText('等待 App 实际请求')).toBeInTheDocument();expect(screen.getByRole('link',{name:'下载本任务 CA 证书'})).toHaveAttribute('href','/api/tasks/t/https/ca');expect(screen.queryByText('已解密')).not.toBeInTheDocument()})
+ it('retains a meaningful description for cipher-only historical captures',()=>{render(<TaskHTTPS task={{...task,https_mode:'opaque',device_capture:undefined}}/>);expect(screen.getByText(/历史密文不能事后转成 HTTP 正文/)).toBeInTheDocument()})
+ it('rechecks trust only through an explicit action',async()=>{const fetch=vi.fn(async()=>({ok:true,json:async()=>({})}));vi.stubGlobal('fetch',fetch);render(<TaskHTTPS task={task}/>);expect(fetch).not.toHaveBeenCalled();fireEvent.click(screen.getByRole('button',{name:'重新校验设备信任'}));await waitFor(()=>expect(fetch).toHaveBeenCalledWith('/api/tasks/t/https/verify',expect.objectContaining({method:'POST'})))})
+ it('shows reused task preflight without inventing current decrypted traffic',()=>{render(<TaskHTTPS task={{...task,device_capture:{...task.device_capture!,https:{...task.device_capture!.https!,preflight_reused:true,checked_at:'2026-10-25T04:00:00Z'}}}}/>);expect(screen.getByText(/复用本任务首次 CA/)).toBeInTheDocument();expect(screen.getByText('等待 App 实际请求')).toBeInTheDocument();expect(screen.queryByText('已解密')).not.toBeInTheDocument()})
+
+})

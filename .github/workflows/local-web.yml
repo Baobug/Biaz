@@ -1,0 +1,103 @@
+name: Local Web / macOS and Windows
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: local-web-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate one-click launcher
+        run: bash -n scripts/start.sh && sh -n start.command
+      - run: npm --prefix web ci
+      - run: python3 scripts/test_android_build.py
+      - run: go test -race ./...
+      - run: npm --prefix web test
+      - run: python3 scripts/build.py --package
+        if: github.event_name == 'workflow_dispatch'
+      - run: python3 scripts/smoke.py
+        if: github.event_name == 'workflow_dispatch'
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: baiz-macos-local-web
+          path: release/*.tar.gz
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate one-click launcher
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'scripts/start.ps1'), [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) { $errors | ForEach-Object { Write-Error $_.Message }; exit 1 }
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: mingw-w64-x86_64-gcc
+      - name: Configure CGO
+        shell: pwsh
+        run: |
+          'C:\msys64\mingw64\bin' | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          'CGO_ENABLED=1' | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          'CC=gcc' | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - run: npm --prefix web ci
+      - run: python scripts/test_android_build.py
+      - name: Native Windows device and traffic regression
+        run: go test -v ./internal/device ./internal/traffic
+      - name: Native Windows UI and capture lifecycle regression
+        run: go test -v ./internal/platform -run 'TestUI|TestDevice|TestCapture|TestTraffic|TestHTTPS|TestUnifiedCompanion'
+      - name: Native Windows host and lifecycle tests
+        run: go test -v ./internal/host ./internal/execution ./internal/mcplaunch ./internal/device ./internal/downloads ./internal/agent ./internal/platform ./cmd/baiz -run 'TestWindows|TestFileLockLifetime|TestProcessArgumentsAndCancellation|TestProcessScopeBoundsInheritedOutputDrain|TestEnvironment|TestInvalidEnvelope|TestLauncherExec|TestExistingWorkbench|TestNativeWorkbenchDirectProviderAndScopedTool|TestHostShellContext|TestFridaOneClick|TestFridaBootstrap|TestUVWheel|TestSDK.*Catalog|TestDefaultsStream|TestAcceptance|TestCustomPage|TestGateMatrix|TestGoal|TestPromote|TestRuntimeCorrection|TestCandidateError|TestFormatBudget|TestModelResponseExhaustion|TestPreparationFailureIsHanded|TestSideQuestion|TestMalformedModel|TestModelCorrection|TestIncompleteResponse|TestTransientModel|TestReadOnlyMCP|TestCancellationDuringCorrection|TestValidationEvidencePaths|TestValidationCannotFinish|TestSourceCandidates|TestArtifact|TestDownloadSource|TestOfficialSelection|TestSDKDownloadSource|TestFridaInstallerRespects|TestToolsDirectory|TestOpenToolsDirectory|TestGithubSources|TestAssetSources|TestDownloadFromSources'
+      - run: go test ./internal/guard
+      - name: Full native Windows regression with race detection
+        run: go test -race -timeout 20m ./...
+      - run: npm --prefix web test
+      - id: package
+        if: github.event_name == 'workflow_dispatch'
+        run: python scripts/build.py --package
+      - name: Run local-Web smoke without the build toolchain on PATH
+        if: github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: |
+          $env:PATH = (($env:PATH -split ';') | Where-Object { $_ -notmatch '(?i)msys|mingw' }) -join ';'
+          python scripts/smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch' && steps.package.outcome == 'success'
+        with:
+          name: baiz-windows-x64-local-web
+          path: release/*.zip

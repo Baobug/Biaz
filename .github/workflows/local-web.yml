@@ -29,6 +29,8 @@ jobs:
           python-version: '3.13'
       - name: Validate one-click launcher
         run: bash -n scripts/start.sh && sh -n start.command
+      - name: Check launcher dependency synchronization offline
+        run: python3 scripts/test_web_dependencies.py
       - run: npm --prefix web ci
       - run: python3 scripts/test_android_build.py
       - run: go test -race ./...
@@ -75,6 +77,8 @@ jobs:
           'C:\msys64\mingw64\bin' | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           'CGO_ENABLED=1' | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           'CC=gcc' | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Check launcher dependency synchronization offline
+        run: python scripts/test_web_dependencies.py
       - run: npm --prefix web ci
       - run: python scripts/test_android_build.py
       - name: Native Windows device and traffic regression

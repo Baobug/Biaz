@@ -136,18 +136,33 @@ if ($Rebuild) {
   $goStale = $true
 }
 
-if ($webStale) {
-  if (-not (Test-Path (Join-Path $Root 'web\node_modules'))) {
-    Write-Step '安装前端依赖（首次约 1-2 分钟）...'
-    & npm.cmd --prefix web ci
-    if ($LASTEXITCODE -ne 0) {
-      Fail 'npm ci 失败。请检查网络，或删除 web\node_modules 后重试。'
-    }
+$depsStamp = Join-Path $Root 'web\node_modules\.baiz-dependency-key'
+$depsKey = & node scripts/web-dependency-key.cjs
+if ($LASTEXITCODE -ne 0) {
+  Fail '无法读取前端依赖清单。'
+}
+$depsChanged = -not (Test-Path -LiteralPath $depsStamp -PathType Leaf) -or
+  [System.IO.File]::ReadAllText($depsStamp) -cne $depsKey
+if ($depsChanged) {
+  $webStale = $true
+  if (Test-Path -LiteralPath $depsStamp) {
+    Remove-Item -LiteralPath $depsStamp -Force
   }
+  Write-Step '根据锁文件同步前端依赖...'
+  & npm.cmd --prefix web ci
+  if ($LASTEXITCODE -ne 0) {
+    Fail '前端依赖同步失败。请检查 npm 输出后重试。'
+  }
+}
+
+if ($webStale) {
   Write-Step '构建前端...'
   & npm.cmd --prefix web run build
   if ($LASTEXITCODE -ne 0) {
     Fail '前端构建失败。请查看上方输出。'
+  }
+  if ($depsChanged) {
+    [System.IO.File]::WriteAllText($depsStamp, $depsKey)
   }
   Write-Ok '前端已构建'
 } else {

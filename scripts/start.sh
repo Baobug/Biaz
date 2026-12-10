@@ -135,13 +135,23 @@ if [ "$REBUILD" = 1 ]; then
   GO_STALE=1
 fi
 
+deps_stamp=web/node_modules/.baiz-dependency-key
+deps_key="$(node scripts/web-dependency-key.cjs)"
+deps_changed=0
+if [ ! -f "$deps_stamp" ] || [ "$(cat "$deps_stamp")" != "$deps_key" ]; then
+  deps_changed=1
+  WEB_STALE=1
+  rm -f "$deps_stamp"
+  say '根据锁文件同步前端依赖…'
+  (cd web && npm ci)
+fi
+
 if [ "$WEB_STALE" = 1 ]; then
-  if [ ! -d web/node_modules ]; then
-    say '安装前端依赖（首次约 1–2 分钟）…'
-    (cd web && npm ci)
-  fi
   say '构建前端…'
   (cd web && npm run build)
+  if [ "$deps_changed" = 1 ]; then
+    printf '%s' "$deps_key" > "$deps_stamp"
+  fi
   ok '前端已构建'
 else
   ok '前端已是最新'

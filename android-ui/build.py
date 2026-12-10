@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,9 +21,11 @@ def main():
     parser.add_argument('--fixture',action='store_true',help='Build the local-only GUI test app instead of the UI driver')
     args=parser.parse_args()
     if not args.fixture:
-        subprocess.run(['python3', str(ROOT/'android-capture/build.py')], check=True)
+        subprocess.run([sys.executable, str(ROOT/'android-capture/build.py')], check=True)
         return
     app=ROOT/'scripts/android-ui-fixture'
+    if not (app / 'AndroidManifest.xml').is_file():
+        raise SystemExit('--fixture 仅用于本地 GUI 测试，需要 scripts/android-ui-fixture/ 的夹具源码。公开版设备助手可直接运行本脚本（省略 --fixture）。')
     package='com.baiz.guifixture'
     stem='baiz-ui-fixture'
     sdk = Path(os.environ.get('ANDROID_HOME', Path.home() / 'Library/Android/sdk'))
@@ -50,11 +53,9 @@ def main():
     with zipfile.ZipFile(unsigned, 'a') as archive: archive.write(dex / 'classes.dex', 'classes.dex')
     aligned = out / 'aligned.apk'
     run(tools / 'zipalign', '-p', '4', unsigned, aligned)
-    key = sdk_build.CACHE / 'capture-signing.p12'
-    if not key.is_file(): raise SystemExit('Build android-capture first to create the local signing key.')
     result = ROOT / 'bin' / (stem+'.apk')
-    run(java_home / 'bin/java', '-jar', tools / 'lib/apksigner.jar', 'sign', '--ks', key, '--ks-pass', 'pass:baiz-local-build', '--out', result, aligned)
-    run(java_home / 'bin/java', '-jar', tools / 'lib/apksigner.jar', 'verify', result)
+    sdk_build.sign_apk(java_home / 'bin/java', java_home / 'bin/keytool',
+                       tools / 'lib/apksigner.jar', aligned, result, allow_create=False)
     manifest = {'package':package, 'version':1, 'sha256':hashlib.sha256(result.read_bytes()).hexdigest(), 'bytes':result.stat().st_size, 'source':str(app.relative_to(ROOT))}
     (ROOT / 'bin' / (stem+'.json')).write_text(json.dumps(manifest, indent=2)+'\n')
     print(json.dumps(manifest), flush=True)

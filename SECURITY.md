@@ -34,6 +34,18 @@ Please use **Security → Advisories → Report a vulnerability** on GitHub. Do 
 - 使用外部模型前，确认任务上下文可以发送到该服务地址。
 - 测试前取得明确授权，并遵守当地法律和漏洞披露规定。
 
+## 可选的 Android 助手重签名
+
+发布包和常规源码启动使用内置 APK。只有重新构建设备助手才需要 APK 签名口令。首次构建时，脚本通过终端隐藏输入读取你选择的口令，并在 `work/android-capture-build/capture-signing.p12` 生成签名库；后续构建继续使用同一签名库和口令。无人值守构建可从 CI 的秘密变量注入 `BAIZ_ANDROID_SIGNING_PASSWORD`。请将签名库备份在受控位置，将口令保存在密码管理器中。
+
+如果已有使用旧默认口令的签名库，可以保留签名身份并更换口令。先备份签名库，运行以下命令记录 `SHA256` 证书指纹，交互式修改口令后，再使用新口令核对指纹。输入原口令或新口令时请使用提示框，避免将其写入 shell 历史。轮换完成后也请保护旧备份，其中仍包含原私钥。
+
+```sh
+keytool -list -v -storetype PKCS12 -alias capture -keystore work/android-capture-build/capture-signing.p12
+keytool -storepasswd -storetype PKCS12 -keystore work/android-capture-build/capture-signing.p12
+keytool -list -v -storetype PKCS12 -alias capture -keystore work/android-capture-build/capture-signing.p12
+```
+
 ## 支持版本 / Supported versions
 
 安全修复会进入最新发布版本和 `main` 分支。历史版本不单独维护。

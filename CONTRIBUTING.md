@@ -5,14 +5,14 @@
 ## 开发环境 / Development setup
 
 - Go 1.25+
-- Node.js 22.13+（22.x）
-- C 编译器（CGO 需要）：macOS 用 Xcode Command Line Tools，Windows 用 MinGW-w64 GCC
-- Python 3.13（仅 `scripts/build.py`、设备助手校验和发布打包需要）
+- Node.js 22.x（至少 22.13）和 npm
+- CGO 所需的 C 编译器。macOS 用 Xcode Command Line Tools，Linux 用 GCC 或 Clang，Windows 用 MinGW-w64 GCC
+- 手动构建、设备助手校验、冒烟测试和发布打包使用 Python 3（CI 使用 3.13）
 - 可选：Android SDK / ADB、Frida（设备与动态分析相关改动）
 
 ```sh
-git clone https://github.com/Seren0721/Baiz-.git
-cd baiz
+git clone https://github.com/Seren0721/Biaz.git
+cd Biaz
 ./start.command            # macOS / Linux
 start.bat                  # Windows
 ```

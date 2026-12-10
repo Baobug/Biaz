@@ -21,6 +21,9 @@ __pycache__/
 *.apk.idsig
 
 # Local development and private task material
+/.claude/
+/.codex/
+/CHANGELOG.md
 /artifacts/
 /.playwright-mcp/
 /web/dist-*/
@@ -34,6 +37,8 @@ __pycache__/
 *.db-*
 *.jks
 *.keystore
+*.p12
+*.pfx
 *.key
 /runtime-credentials.json
 /scripts/smoke_emulators.py

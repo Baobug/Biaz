@@ -13,8 +13,8 @@
   <img alt="Go 1.25+" src="https://img.shields.io/badge/Go-1.25%2B-00ADD8?logo=go&logoColor=white">
   <img alt="Node.js 22.13+" src="https://img.shields.io/badge/Node.js-22.13%2B-339933?logo=nodedotjs&logoColor=white">
   <img alt="macOS + Windows" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-555">
-  <a href="https://github.com/Seren0721/Baiz-/actions/workflows/local-web.yml"><img alt="CI" src="https://github.com/Seren0721/Baiz-/actions/workflows/local-web.yml/badge.svg"></a>
-  <a href="https://github.com/Seren0721/Baiz-/releases"><img alt="Release" src="https://img.shields.io/github/v/release/Seren0721/Baiz-?include_prereleases&sort=semver"></a>
+  <a href="https://github.com/Seren0721/Biaz/actions/workflows/local-web.yml"><img alt="CI" src="https://github.com/Seren0721/Biaz/actions/workflows/local-web.yml/badge.svg"></a>
+  <a href="https://github.com/Seren0721/Biaz/releases"><img alt="Release" src="https://img.shields.io/github/v/release/Seren0721/Biaz?include_prereleases&sort=semver"></a>
 </p>
 
 <p align="center">
@@ -62,33 +62,35 @@ Baiz 把一次移动应用安全审查拆成可复核的步骤：选样本、定
 
 ### 方式一：下载发布包（推荐给普通用户）
 
-到 [Releases](https://github.com/Seren0721/Baiz-/releases/latest) 下载对应系统的压缩包，解压到可写目录，双击启动脚本。
+到 [Releases](https://github.com/Seren0721/Biaz/releases/latest) 下载对应系统的压缩包，解压到可写目录，双击启动脚本。
 
 | 系统 | 发布包 | 启动方式 |
 | --- | --- | --- |
 | macOS（Apple Silicon） | `baiz-darwin-arm64.tar.gz` | 双击 `start-baiz.command` |
 | Windows x64 | `baiz-windows-amd64.zip` | 双击 `start-baiz.bat` |
 
+发布包已包含宿主程序和前端资源。使用工作台只需对应架构的系统、可写目录和浏览器。
+
 macOS Intel 机器请从源码构建。若 macOS 提示“无法验证开发者”，右键点击脚本 → **打开**，或在终端执行一次 `xattr -d com.apple.quarantine start-baiz.command`。
 
 ### 方式二：从源码一键启动（推荐给开发者）
 
-需要先安装：
+源码启动器在 macOS / Linux 上使用 Bash，在 Windows 上使用 Windows PowerShell。首次构建会从 npm 和 Go 模块源下载本机尚未缓存的依赖。
 
 | 依赖 | 版本 | 用途 |
 | --- | --- | --- |
 | Go | 1.25+ | 后端、Agent 运行时 |
-| Node.js | 22.13+（22.x） | React 工作台 |
-| C 编译器 | macOS：Xcode Command Line Tools；Windows：MinGW-w64 GCC | SQLite（CGO） |
-| Python | 3.13（可选） | 仅 `scripts/build.py` 与发布包校验 |
+| Node.js 与 npm | Node.js 22.x，至少 22.13 | React 工作台 |
+| C 编译器 | macOS 用 Xcode Command Line Tools，Linux 用 GCC 或 Clang，Windows 用 MinGW-w64 GCC | SQLite（CGO） |
+| Python（可选） | 推荐 3.13，与 CI 一致 | 手动构建、设备助手校验和发布打包时使用 |
 | Android SDK / ADB | 可选 | 设备、模拟器相关任务 |
 | Frida | 可选 | 动态 Hook 相关任务 |
 
 **macOS / Linux**
 
 ```sh
-git clone https://github.com/Seren0721/Baiz-.git
-cd baiz
+git clone https://github.com/Seren0721/Biaz.git
+cd Biaz
 ./start.command
 ```
 
@@ -97,8 +99,8 @@ cd baiz
 **Windows**
 
 ```bat
-git clone https://github.com/Seren0721/Baiz-.git
-cd baiz
+git clone https://github.com/Seren0721/Biaz.git
+cd Biaz
 start.bat
 ```
 

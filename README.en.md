@@ -13,8 +13,8 @@
   <img alt="Go 1.25+" src="https://img.shields.io/badge/Go-1.25%2B-00ADD8?logo=go&logoColor=white">
   <img alt="Node.js 22.13+" src="https://img.shields.io/badge/Node.js-22.13%2B-339933?logo=nodedotjs&logoColor=white">
   <img alt="macOS + Windows" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-555">
-  <a href="https://github.com/Seren0721/Baiz-/actions/workflows/local-web.yml"><img alt="CI" src="https://github.com/Seren0721/Baiz-/actions/workflows/local-web.yml/badge.svg"></a>
-  <a href="https://github.com/Seren0721/Baiz-/releases"><img alt="Release" src="https://img.shields.io/github/v/release/Seren0721/Baiz-?include_prereleases&sort=semver"></a>
+  <a href="https://github.com/Seren0721/Biaz/actions/workflows/local-web.yml"><img alt="CI" src="https://github.com/Seren0721/Biaz/actions/workflows/local-web.yml/badge.svg"></a>
+  <a href="https://github.com/Seren0721/Biaz/releases"><img alt="Release" src="https://img.shields.io/github/v/release/Seren0721/Biaz?include_prereleases&sort=semver"></a>
 </p>
 
 <p align="center">
@@ -62,33 +62,35 @@ Create a project with an authorized scope and an execution device; tasks, eviden
 
 ### Option 1: Download a release (recommended for end users)
 
-Download the archive for your platform from [Releases](https://github.com/Seren0721/Baiz-/releases/latest), extract it to a writable directory, and double-click the launcher.
+Download the archive for your platform from [Releases](https://github.com/Seren0721/Biaz/releases/latest), extract it to a writable directory, and double-click the launcher.
 
 | Platform | Archive | Launch |
 | --- | --- | --- |
 | macOS (Apple Silicon) | `baiz-darwin-arm64.tar.gz` | Double-click `start-baiz.command` |
 | Windows x64 | `baiz-windows-amd64.zip` | Double-click `start-baiz.bat` |
 
+The archive includes the host executable and frontend assets. The workbench requires a matching platform, a writable directory, and a browser.
+
 Intel Macs should build from source. If macOS says the developer cannot be verified, right-click the script → **Open**, or run `xattr -d com.apple.quarantine start-baiz.command` once.
 
 ### Option 2: One-click from source (recommended for developers)
 
-Prerequisites:
+The source launcher uses Bash on macOS and Linux and Windows PowerShell on Windows. The first build downloads any uncached dependencies from the npm registry and Go module sources.
 
 | Dependency | Version | Purpose |
 | --- | --- | --- |
 | Go | 1.25+ | Host service and agent runtime |
-| Node.js | 22.13+ (22.x) | React workbench |
-| C compiler | macOS: Xcode Command Line Tools; Windows: MinGW-w64 GCC | SQLite (CGO) |
-| Python | 3.13 (optional) | Only for `scripts/build.py` and release checks |
+| Node.js and npm | Node.js 22.x, at least 22.13 | React workbench |
+| C compiler | Xcode Command Line Tools on macOS, GCC or Clang on Linux, MinGW-w64 GCC on Windows | SQLite (CGO) |
+| Python (optional) | 3.13 recommended, as used in CI | Manual builds, companion verification, and release packaging |
 | Android SDK / ADB | Optional | Device and emulator tasks |
 | Frida | Optional | Dynamic instrumentation tasks |
 
 **macOS / Linux**
 
 ```sh
-git clone https://github.com/Seren0721/Baiz-.git
-cd baiz
+git clone https://github.com/Seren0721/Biaz.git
+cd Biaz
 ./start.command
 ```
 
@@ -97,8 +99,8 @@ You can also double-click `start.command` in Finder. The first run installs fron
 **Windows**
 
 ```bat
-git clone https://github.com/Seren0721/Baiz-.git
-cd baiz
+git clone https://github.com/Seren0721/Biaz.git
+cd Biaz
 start.bat
 ```
 

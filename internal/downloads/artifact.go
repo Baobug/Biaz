@@ -71,6 +71,7 @@ func artifactAttempt(ctx context.Context, client *http.Client, address, dest str
 	if err != nil {
 		return err
 	}
+	req.Header.Set("User-Agent", "baiz-host-tools")
 	resp, err := client.Do(req)
 	if err != nil {
 		return err

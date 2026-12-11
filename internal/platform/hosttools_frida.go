@@ -5,7 +5,6 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
-	"io"
 	"net/http"
 	"net/url"
 	"os"
@@ -57,39 +56,39 @@ func managedFridaBin() string {
 	return filepath.Join(ManagedToolsRoot(), "frida", "envs", state.Environment, bin)
 }
 
-func uvWheelMatches(name, goos, arch string) bool {
-	if !strings.HasPrefix(name, "uv-") || !strings.HasSuffix(name, ".whl") {
-		return false
-	}
-	switch goos {
-	case "windows":
-		return arch == "amd64" && strings.HasSuffix(name, "-win_amd64.whl")
-	case "darwin":
-		return strings.Contains(name, "-macosx_") && (strings.HasSuffix(name, "_universal2.whl") || arch == "arm64" && strings.HasSuffix(name, "_arm64.whl") || arch == "amd64" && strings.HasSuffix(name, "_x86_64.whl"))
-	case "linux":
-		return arch == "amd64" && strings.Contains(name, "-manylinux_") && strings.HasSuffix(name, "_x86_64.whl")
-	}
-	return false
+// Pin the bootstrap wheels so a fresh install can use the selected download
+// source without first fetching the entire uv release history from PyPI.
+// Refresh the URLs, sizes and SHA-256 values from the version-specific API:
+// https://pypi.org/pypi/uv/0.13.14/json
+const bootstrapUVVersion = "0.13.14"
+
+type uvWheel struct {
+	url    string
+	size   int64
+	sha256 string
 }
 
-func pythonDistributionGet(ctx context.Context, address string) (*http.Response, error) {
-	u, err := url.Parse(address)
-	if err != nil || !officialPythonDistributionURL(u) {
-		return nil, fmt.Errorf("无效的 Python 官方下载地址")
-	}
-	request, err := http.NewRequestWithContext(ctx, "GET", address, nil)
-	if err != nil {
-		return nil, err
-	}
-	response, err := pythonDistributionClient.Do(request)
-	if err != nil {
-		return nil, err
-	}
-	if response.StatusCode != 200 {
-		response.Body.Close()
-		return nil, fmt.Errorf("Python 官方下载服务 HTTP %d", response.StatusCode)
-	}
-	return response, nil
+var bootstrapUVWheels = map[string]uvWheel{
+	"darwin/amd64": {
+		url:    "https://files.pythonhosted.org/packages/d4/18/aacd4170df00d086321b38be9d780ce630101f5a78ec586e2fd23bb5fc9b/uv-0.13.14-py3-none-macosx_10_12_x86_64.whl",
+		size:   18070087,
+		sha256: "4e5768e68ca3eabea1be2b44d19e0c0d5cf8336b27399da18f787dcc7ecd8563",
+	},
+	"darwin/arm64": {
+		url:    "https://files.pythonhosted.org/packages/3c/46/3e8d0ee7ebe23c7740e15950e8c9c8af77e6cdd9c03a477ee666fa243aef/uv-0.13.14-py3-none-macosx_11_0_arm64.whl",
+		size:   15076764,
+		sha256: "a1d70549ff14511278c6617326c3e19e4e27c4715c0573bdcb2e672f119cbda0",
+	},
+	"linux/amd64": {
+		url:    "https://files.pythonhosted.org/packages/fa/b1/e01d6b8b1941530c1cac5553cbcfd3d28715afb18438032b7fe6a87f8dda/uv-0.13.14-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+		size:   18246145,
+		sha256: "85c4e2d5f0523ada5960ac12795462083e0b5a28a32498637563704d7bff4632",
+	},
+	"windows/amd64": {
+		url:    "https://files.pythonhosted.org/packages/35/c4/717cd58b8dc78a4637d97f06f0f8327b41a0078b77875ac36e532765603b/uv-0.13.14-py3-none-win_amd64.whl",
+		size:   16153375,
+		sha256: "b52376a09340fb7dd62a62bff6a506477b7fdedc43f93ddc95c746954844b0fc",
+	},
 }
 
 func (rt *RuntimeIntegration) ensureFridaUV(ctx context.Context, tc Toolchain, report func(string, int64, int64)) (string, error) {
@@ -105,80 +104,45 @@ func (rt *RuntimeIntegration) ensureFridaUV(ctx context.Context, tc Toolchain, r
 			return uv, nil
 		}
 	}
-	report("读取 uv 官方安装信息", 0, 0)
-	metadataCtx, stop := context.WithTimeout(ctx, 15*time.Second)
-	response, err := pythonDistributionGet(metadataCtx, "https://pypi.org/pypi/uv/json")
+	platform := runtime.GOOS + "/" + runtime.GOARCH
+	asset, ok := bootstrapUVWheels[platform]
+	if !ok {
+		return "", fmt.Errorf("暂不支持在 %s 上自动安装 uv，请手动安装 uv 后重试", platform)
+	}
+	report("准备 uv "+bootstrapUVVersion, 0, asset.size)
+	final := filepath.Join(ManagedToolsRoot(), "uv", bootstrapUVVersion)
+	stage, commit, cleanup, err := prepareInstallDir(final)
 	if err != nil {
-		stop()
-		return "", fmt.Errorf("自动准备 uv 失败：%w；也可安装 uv 后重试", err)
-	}
-	raw, err := io.ReadAll(io.LimitReader(response.Body, (4<<20)+1))
-	response.Body.Close()
-	stop()
-	if err != nil {
-		return "", fmt.Errorf("读取 uv 官方版本信息失败：%w", err)
-	}
-	if len(raw) > 4<<20 {
-		return "", fmt.Errorf("uv 官方版本信息响应过大")
-	}
-	var metadata struct {
-		Info struct {
-			Version string `json:"version"`
-		} `json:"info"`
-		URLs []struct {
-			Filename string `json:"filename"`
-			URL      string `json:"url"`
-			Size     int64  `json:"size"`
-			Digests  struct {
-				SHA256 string `json:"sha256"`
-			} `json:"digests"`
-		} `json:"urls"`
-	}
-	if err = json.Unmarshal(raw, &metadata); err != nil {
 		return "", err
 	}
-	for _, asset := range metadata.URLs {
-		if !uvWheelMatches(asset.Filename, runtime.GOOS, runtime.GOARCH) {
-			continue
-		}
-		if asset.Size <= 0 || asset.Size > 128<<20 || len(asset.Digests.SHA256) != 64 {
-			return "", fmt.Errorf("uv 官方安装包大小或校验信息无效")
-		}
-		final := filepath.Join(ManagedToolsRoot(), "uv", sanitizeVersion(metadata.Info.Version))
-		stage, commit, cleanup, err := prepareInstallDir(final)
-		if err != nil {
-			return "", err
-		}
-		defer cleanup()
-		archive := filepath.Join(stage, "uv.whl")
-		if err = downloads.Artifact(ctx, pythonDistributionClient, asset.URL, archive, asset.Size, sha256.New(), asset.Digests.SHA256, report); err != nil {
-			return "", err
-		}
-		unpacked := filepath.Join(stage, "unpacked")
-		if err = extractZip(ctx, archive, unpacked); err != nil {
-			return "", err
-		}
-		name := "uv"
-		if runtime.GOOS == "windows" {
-			name = "uv.exe"
-		}
-		binary := findFile(unpacked, name)
-		if binary == "" {
-			return "", fmt.Errorf("uv 安装包缺少本机可执行文件")
-		}
-		if err = makeExecutable(binary); err != nil {
-			return "", err
-		}
-		relative, err := filepath.Rel(unpacked, binary)
-		if err != nil {
-			return "", err
-		}
-		if err = commit(unpacked); err != nil {
-			return "", err
-		}
-		return filepath.Join(final, relative), nil
+	defer cleanup()
+	archive := filepath.Join(stage, "uv.whl")
+	if err = downloads.Artifact(ctx, pythonDistributionClient, asset.url, archive, asset.size, sha256.New(), asset.sha256, report); err != nil {
+		return "", fmt.Errorf("下载 uv %s 失败：%w；也可手动安装 uv 后重试", bootstrapUVVersion, err)
 	}
-	return "", fmt.Errorf("uv 官方仓库没有适配 %s/%s 的安装包", runtime.GOOS, runtime.GOARCH)
+	unpacked := filepath.Join(stage, "unpacked")
+	if err = extractZip(ctx, archive, unpacked); err != nil {
+		return "", err
+	}
+	name := "uv"
+	if runtime.GOOS == "windows" {
+		name = "uv.exe"
+	}
+	binary := findFile(unpacked, name)
+	if binary == "" {
+		return "", fmt.Errorf("uv 安装包缺少本机可执行文件")
+	}
+	if err = makeExecutable(binary); err != nil {
+		return "", err
+	}
+	relative, err := filepath.Rel(unpacked, binary)
+	if err != nil {
+		return "", err
+	}
+	if err = commit(unpacked); err != nil {
+		return "", err
+	}
+	return filepath.Join(final, relative), nil
 }
 
 // UV may be nested in wheel data/scripts. Keep discovery independent of the

@@ -6,11 +6,11 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
-	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
+	"path"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -157,68 +157,111 @@ func TestFridaOneClickPublishesVerifiedEnvironmentAndPreservesWorkingInstall(t *
 	}
 }
 func TestFridaBootstrapUVUsesOfficialDigest(t *testing.T) {
+	platform := runtime.GOOS + "/" + runtime.GOARCH
+	wheel, ok := bootstrapUVWheels[platform]
+	if !ok {
+		t.Skipf("uv bootstrap unavailable on %s", platform)
+	}
 	oldRoot, oldClient := ManagedToolsRoot(), pythonDistributionClient
-	t.Cleanup(func() { SetManagedToolsRoot(oldRoot); pythonDistributionClient = oldClient })
-	SetManagedToolsRoot(t.TempDir())
-	for _, bad := range []bool{false, true} {
-		t.Run(fmt.Sprint(bad), func(t *testing.T) {
-			var buffer bytes.Buffer
-			writer := zip.NewWriter(&buffer)
-			name := host.ExecutableNames(runtime.GOOS, "uv")[0]
-			entry, _ := writer.Create("uv.data/scripts/" + name)
-			entry.Write([]byte("synthetic executable"))
-			writer.Close()
-			archive := buffer.Bytes()
-			sum := sha256.Sum256(archive)
-			digest := hex.EncodeToString(sum[:])
-			if bad {
-				digest = strings.Repeat("0", 64)
+	t.Cleanup(func() {
+		SetManagedToolsRoot(oldRoot)
+		pythonDistributionClient = oldClient
+		bootstrapUVWheels[platform] = wheel
+	})
+
+	var buffer bytes.Buffer
+	writer := zip.NewWriter(&buffer)
+	name := host.ExecutableNames(runtime.GOOS, "uv")[0]
+	entry, err := writer.Create("uv.data/scripts/" + name)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := entry.Write([]byte("synthetic executable")); err != nil {
+		t.Fatal(err)
+	}
+	if err := writer.Close(); err != nil {
+		t.Fatal(err)
+	}
+	archive := buffer.Bytes()
+	sum := sha256.Sum256(archive)
+	for _, tc := range []struct {
+		name    string
+		mode    downloads.Mode
+		corrupt bool
+	}{
+		{"official", downloads.Official, false},
+		{"mirror", downloads.Mirror, false},
+		{"digest mismatch", downloads.Official, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			SetManagedToolsRoot(t.TempDir())
+			fixture := wheel
+			fixture.size = int64(len(archive))
+			fixture.sha256 = hex.EncodeToString(sum[:])
+			if tc.corrupt {
+				fixture.sha256 = strings.Repeat("0", 64)
 			}
-			platform := "manylinux_2_17_x86_64"
-			if runtime.GOOS == "windows" {
-				platform = "win_amd64"
-			} else if runtime.GOOS == "darwin" {
-				platform = "macosx_11_0_" + runtime.GOARCH
-				if runtime.GOARCH == "amd64" {
-					platform = "macosx_10_12_x86_64"
-				}
+			bootstrapUVWheels[platform] = fixture
+			expected := fixture.url
+			if tc.mode == downloads.Mirror {
+				expected = "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/packages/" + strings.TrimPrefix(fixture.url, "https://files.pythonhosted.org/packages/")
 			}
-			metadata, _ := json.Marshal(map[string]any{"info": map[string]string{"version": fmt.Sprintf("0.10.%d", map[bool]int{false: 1, true: 2}[bad])}, "urls": []any{map[string]any{"filename": "uv-0.10.0-py3-none-" + platform + ".whl", "size": len(archive), "url": "https://files.pythonhosted.org/uv.whl", "digests": map[string]string{"sha256": digest}}}})
+			requests := 0
 			pythonDistributionClient = &http.Client{Transport: fridaBootstrapTransport(func(r *http.Request) (*http.Response, error) {
-				data := archive
-				if r.URL.Host == "pypi.org" {
-					data = metadata
+				requests++
+				if tc.mode == downloads.Mirror && r.UserAgent() != "baiz-host-tools" {
+					return nil, fmt.Errorf("missing Baiz installer user agent")
 				}
-				return &http.Response{StatusCode: 200, Body: io.NopCloser(bytes.NewReader(data)), Header: make(http.Header), Request: r}, nil
+				if r.Method != http.MethodGet || r.URL.String() != expected {
+					return nil, fmt.Errorf("unexpected bootstrap request %s %s", r.Method, r.URL)
+				}
+				return &http.Response{StatusCode: 200, Body: io.NopCloser(bytes.NewReader(archive)), Header: make(http.Header), Request: r}, nil
 			})}
 			rt := &RuntimeIntegration{hostInstallRun: func(context.Context, string, []string, []string, string, func(string, int64, int64)) ([]byte, error) {
 				return nil, fmt.Errorf("unusable existing uv")
 			}}
-			binary, err := rt.ensureFridaUV(context.Background(), Toolchain{UV: "missing-uv"}, func(string, int64, int64) {})
-			if bad {
-				if err == nil || !strings.Contains(err.Error(), "SHA-256") {
-					t.Fatal(err)
+			ctx := downloads.WithPolicy(context.Background(), downloads.Policy{Mode: tc.mode})
+			binary, err := rt.ensureFridaUV(ctx, Toolchain{UV: "missing-uv"}, func(string, int64, int64) {})
+			if requests != 1 {
+				t.Fatalf("bootstrap made %d requests, want only the wheel", requests)
+			}
+			if tc.corrupt {
+				if err == nil || !strings.Contains(err.Error(), "SHA-256") || managedUV() != "" {
+					t.Fatal("corrupt wheel was not rejected cleanly", binary, err)
 				}
-			} else if err != nil || !host.Executable(binary) || managedUV() == "" {
+				return
+			}
+			if err != nil || !host.Executable(binary) || managedUV() != binary {
 				t.Fatal(binary, err)
-			} else if !strings.Contains(toolSearchPath(), filepath.Dir(binary)) {
+			}
+			if !strings.Contains(toolSearchPath(), filepath.Dir(binary)) {
 				t.Fatal("managed uv missing from Agent PATH")
 			}
 		})
 	}
 }
+
 func TestUVWheelPlatformSelection(t *testing.T) {
-	for _, tc := range []struct {
-		name, os, arch string
-		want           bool
-	}{
-		{"uv-1-py3-none-win_amd64.whl", "windows", "amd64", true},
-		{"uv-1-py3-none-win_arm64.whl", "windows", "amd64", false},
-		{"uv-1-py3-none-macosx_11_0_arm64.whl", "darwin", "arm64", true},
-		{"uv-1-py3-none-macosx_10_12_x86_64.whl", "darwin", "arm64", false},
+	for platform, tags := range map[string][2]string{
+		"windows/amd64": {"win", "_amd64.whl"},
+		"darwin/amd64":  {"macosx", "_x86_64.whl"},
+		"darwin/arm64":  {"macosx", "_arm64.whl"},
+		"linux/amd64":   {"manylinux", "_x86_64.whl"},
 	} {
-		if uvWheelMatches(tc.name, tc.os, tc.arch) != tc.want {
-			t.Fatal(tc)
+		wheel, ok := bootstrapUVWheels[platform]
+		if !ok {
+			t.Errorf("missing uv wheel for %s", platform)
+			continue
+		}
+		filename := path.Base(wheel.url)
+		if !strings.HasPrefix(wheel.url, "https://files.pythonhosted.org/packages/") ||
+			!strings.HasPrefix(filename, "uv-"+bootstrapUVVersion+"-py3-none-"+tags[0]) ||
+			!strings.HasSuffix(filename, tags[1]) {
+			t.Errorf("unexpected wheel for %s: %s", platform, wheel.url)
+		}
+		digest, err := hex.DecodeString(wheel.sha256)
+		if err != nil || len(digest) != sha256.Size || wheel.size <= 0 {
+			t.Errorf("invalid uv wheel size or checksum for %s", platform)
 		}
 	}
 	if !installableHostTool("frida") {
